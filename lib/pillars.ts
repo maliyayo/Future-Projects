@@ -33,7 +33,7 @@ export const pillars: Pillar[] = [
     ],
     included: [
       { group: "Negotiation", items: ["Contract negotiations", "Draft preparations", "Roster positioning & career mapping"] },
-      { group: "Protection", items: ["Legal representation", "Representation at grievances", "Hearings & appeals"] },
+      { group: "Protection", items: ["Legal representation referral", "Representation at grievances", "Hearings & appeals"] },
       { group: "Combine readiness", items: ["Combine / pro-day training & preparation", "Combine-specific tests, drills & scouting reports", "Wonderlic testing", "Interview & media skill development"] },
     ],
     outcomes: ["A clear career map from draft to second contract", "Every guarantee and incentive negotiated with intent", "Disputes handled through the proper NFLPA process"],
