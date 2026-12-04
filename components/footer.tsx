@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { athletes } from "@/lib/athletes";
-import { site } from "@/lib/site";
+import { legalLinks, site } from "@/lib/site";
 import { pillars } from "@/lib/pillars";
 import { useInquiry } from "./inquiry";
 import { Magnetic } from "./motion";
@@ -68,7 +68,9 @@ export function Footer() {
             <Image src="/brand/iag-emblem-dark.webp" alt="" width={809} height={510} sizes="48px" className="h-7 w-auto" />
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </span>
-          <span>{site.tagline}</span>
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {legalLinks.map((l) => <Link key={l.href} href={l.href} className="link-underline hover:text-alabaster">{l.label}</Link>)}
+          </nav>
         </div>
       </div>
     </footer>
