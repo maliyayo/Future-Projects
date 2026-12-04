@@ -16,6 +16,7 @@ export function Footer() {
       <div className="wrap">
         <div className="grid gap-16 lg:grid-cols-[1.4fr_1fr]">
           <div>
+            <Image src="/brand/iag-logo-dark.webp" alt="Infinity Athletic Group" width={904} height={751} sizes="200px" className="mb-10 h-auto w-[200px]" />
             <p className="eyebrow mb-6">Infinity Athletic Group · Miami, FL</p>
             <h2 className="display text-[clamp(44px,7vw,112px)]">
               The next chapter<br /><em className="text-gold">starts here.</em>
@@ -66,7 +67,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t hairline py-8 text-xs text-slate">
           <span className="flex items-center gap-3">
-            <Image src="/img/iag-logo.png" alt="" width={36} height={30} className="rounded bg-paper p-0.5" />
+            <Image src="/brand/iag-emblem-dark.webp" alt="" width={809} height={510} sizes="48px" className="h-7 w-auto" />
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </span>
           <span>{site.tagline}</span>

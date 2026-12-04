@@ -43,10 +43,7 @@ export function Header() {
         <div className="mx-auto mt-3 flex max-w-[1440px] items-center px-[clamp(16px,4vw,56px)]">
           <div className={`flex w-full items-center gap-6 rounded-full border py-2 pl-3 pr-2 transition-all duration-500 ${scrolled || menu || openDrop ? "glass hairline" : "border-transparent"}`}>
             <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${site.name} home`}>
-              <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-paper p-1">
-                <Image src="/img/iag-logo.png" alt="" width={187} height={155} className="h-auto w-full" priority />
-              </span>
-              <span className="hidden font-mono text-[10px] uppercase leading-tight tracking-[0.24em] text-alabaster sm:block">Infinity<br />Athletic Group</span>
+              <Image src="/brand/iag-logo-dark.webp" alt="" width={904} height={751} sizes="64px" className="h-12 w-auto" priority />
             </Link>
 
             <nav aria-label="Primary" className="ml-auto hidden items-center gap-0.5 lg:flex" onMouseLeave={() => setOpenDrop(null)}>
