@@ -77,7 +77,7 @@
 
 /* ---------- Velocity hero (running man) ---------- */
 @keyframes streak { from { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } to { transform: translateX(-140vw); opacity: 0; } }
-@keyframes stride { 0%,100% { transform: translateY(0) skewX(0deg); } 50% { transform: translateY(-1.2%) skewX(-1.5deg); } }
+@keyframes stride { 0%,100% { transform: translateY(0) skewX(0deg); } 50% { transform: translateY(-0.7%) skewX(-0.8deg); } }
 @keyframes ghost { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-1.5%); } }
 @keyframes pan-slow { from { transform: scale(1.12) translateX(0); } to { transform: scale(1.12) translateX(-6%); } }
 @keyframes orbit { to { offset-distance: 100%; } }

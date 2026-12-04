@@ -10,10 +10,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { RUNNER_PATH, RUNNER_VIEWBOX } from "@/lib/runner";
-import { site } from "@/lib/site";
-import { Magnetic, ease } from "../motion";
+import { MaskLines, Magnetic, ease } from "../motion";
 import { useInquiry } from "../inquiry";
 
 const NAVY = "10,22,51";
@@ -48,16 +47,16 @@ export function Hero() {
       {/* ---- background bands (flyer composition) ---- */}
       <motion.div className="absolute inset-[-3%] -z-30 grid grid-rows-[1fr_1fr_1fr]" style={reduce ? undefined : { x: bgX, y: bgY }} aria-hidden>
         <Band src="/img/quinton-1.webp" pos="60% 30%" delay={0.1} />
-        <div className="relative overflow-hidden border-y-2 border-white/80">
+        <div className="relative overflow-hidden border-y border-white/25">
           <video className="h-full w-full object-cover grayscale" autoPlay muted loop playsInline preload="auto" poster="/img/hero-wide-poster.webp">
             <source src="/video/hero-wide.mp4" type="video/mp4" />
           </video>
-          <div className="absolute inset-0" style={{ background: `rgba(${NAVY},0.72)` }} />
+          <div className="absolute inset-0" style={{ background: `rgba(${NAVY},0.8)` }} />
           <div className="absolute inset-0 bg-[#203878] mix-blend-color" />
         </div>
         <Band src="/img/rashad-2.webp" pos="40% 25%" delay={0.25} />
       </motion.div>
-      <div className="absolute inset-0 -z-20" style={{ background: `linear-gradient(90deg, rgba(${NAVY},0.92) 0%, rgba(${NAVY},0.55) 45%, rgba(${NAVY},0.15) 100%)` }} aria-hidden />
+      <div className="absolute inset-0 -z-20" style={{ background: `linear-gradient(90deg, rgba(${NAVY},0.95) 0%, rgba(${NAVY},0.7) 45%, rgba(${NAVY},0.25) 100%)` }} aria-hidden />
 
       {/* ---- red wave (from the flyer) ---- */}
       <motion.svg aria-hidden viewBox="0 0 1000 700" preserveAspectRatio="none"
@@ -69,7 +68,7 @@ export function Hero() {
           </linearGradient>
         </defs>
         <path d="M1000,120 C870,170 760,290 640,420 C520,550 380,640 150,700 L1000,700 Z" fill="url(#vh-red)" />
-        <path d="M1000,40 C860,100 720,230 600,370 C480,510 330,620 60,700" fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="2" />
+        <path d="M1000,40 C860,100 720,230 600,370 C480,510 330,620 60,700" fill="none" stroke="#fff" strokeOpacity="0.18" strokeWidth="1.5" />
       </motion.svg>
 
       {/* ---- speed lines ---- */}
@@ -77,7 +76,7 @@ export function Hero() {
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           {STREAKS.map((s, i) => (
             <span key={i} className="absolute right-[-30vw] block rounded-full"
-              style={{ top: `${s.top}%`, width: `${s.w}vw`, height: s.h, background: s.red ? "linear-gradient(90deg,transparent,#e81828)" : "linear-gradient(90deg,transparent,rgba(255,255,255,0.9))", animation: `streak ${s.d}s linear ${s.delay}s infinite` }} />
+              style={{ top: `${s.top}%`, width: `${s.w}vw`, height: s.h, background: s.red ? "linear-gradient(90deg,transparent,#e81828)" : "linear-gradient(90deg,transparent,rgba(255,255,255,0.45))", animation: `streak ${s.d}s linear ${s.delay}s infinite` }} />
           ))}
         </div>
       )}
@@ -94,31 +93,29 @@ export function Hero() {
 
       {/* ---- copy ---- */}
       <motion.div className="wrap relative flex min-h-[100svh] flex-col justify-center pb-[78vw] pt-28 sm:pb-24 sm:pt-32" style={reduce ? undefined : { y: copyY, opacity: copyFade }}>
-        <motion.div initial={reduce ? false : { opacity: 0, scale: 0.92, filter: "blur(10px)" }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} transition={{ duration: 1.2, ease, delay: 0.2 }}
-          className="w-[min(560px,86vw)]">
-          <h1 className="sr-only">Infinity Athletic Group: unboundedly formulating a blueprint for your professional athletic career and beyond.</h1>
-          <Image src="/brand/iag-logo-dark.webp" alt="Infinity Athletic Group" width={904} height={751} priority sizes="(min-width:640px) 560px, 86vw" className="h-auto w-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)]" />
+        <motion.div initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 1.1, ease, delay: 0.2 }}
+          className="w-[min(240px,52vw)]">
+          <Image src="/brand/iag-emblem-dark.webp" alt="Infinity Athletic Group" width={809} height={510} priority sizes="240px" className="h-auto w-full drop-shadow-[0_16px_32px_rgba(0,0,0,0.4)]" />
         </motion.div>
-        <motion.p initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 1 }}
-          className="mt-8 max-w-[34ch] font-sport text-[clamp(17px,1.7vw,24px)] font-medium uppercase leading-[1.35] tracking-[0.08em] text-white [font-stretch:110%]">
+        <h1 className="display mt-10 text-[clamp(52px,7.6vw,124px)]">
+          <MaskLines delay={0.5} lines={["Built around", <em key="e" className="text-gold">the athlete.</em>]} />
+        </h1>
+        <motion.p initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 1 }}
+          className="mt-7 max-w-[46ch] text-[clamp(17px,1.35vw,20px)] leading-relaxed text-alabaster/80">
           Unboundedly formulating a blueprint for your professional athletic career and beyond.
         </motion.p>
-        <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 1.2 }} className="mt-10 flex flex-wrap gap-3">
+        <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 1.2 }} className="mt-10 flex flex-wrap gap-3">
           <Magnetic>
-            <Link href="/#roster" className="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-4 font-sport text-[15px] font-semibold uppercase tracking-[0.08em] text-white shadow-[0_12px_30px_-10px_rgba(232,24,40,0.8)] transition-colors hover:bg-gold-soft">
+            <Link href="/#roster" className="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-4 font-medium text-white transition-colors hover:bg-gold-soft">
               Explore the Roster <ArrowRight size={18} className="transition-transform duration-500 group-hover:translate-x-1" />
             </Link>
           </Magnetic>
           <Magnetic>
-            <button onClick={() => openInquiry({ type: "Representation" })} className="inline-flex items-center gap-3 rounded-full border-2 border-white/80 px-7 py-[14px] font-sport text-[15px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-white hover:text-obsidian">
+            <button onClick={() => openInquiry({ type: "Representation" })} className="inline-flex items-center gap-3 rounded-full border border-white/40 px-7 py-4 text-white transition-colors hover:border-white hover:bg-white hover:text-obsidian">
               Partner With IAG
             </button>
           </Magnetic>
         </motion.div>
-        <motion.a href={`mailto:${site.email}`} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 1 }}
-          className="mt-8 inline-flex items-center gap-3 self-start font-sport text-sm uppercase tracking-[0.14em] text-white/85 hover:text-white">
-          <Mail size={16} className="text-gold" /> Email us today · <span className="normal-case tracking-normal">{site.email}</span>
-        </motion.a>
       </motion.div>
 
       {/* ---- animated infinity icon / scroll cue ---- */}
@@ -138,7 +135,7 @@ function Band({ src, pos, delay }: { src: string; pos: string; delay: number }) 
           <Image src={src} alt="" fill priority sizes="100vw" className="object-cover grayscale" style={{ objectPosition: pos }} />
         </div>
       </motion.div>
-      <div className="absolute inset-0" style={{ background: `rgba(${NAVY},0.62)` }} />
+      <div className="absolute inset-0" style={{ background: `rgba(${NAVY},0.78)` }} />
       <div className="absolute inset-0 bg-[#203878] mix-blend-color" />
     </div>
   );
@@ -156,21 +153,21 @@ function Runner({ reduce }: { reduce: boolean }) {
         <filter id="vh-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18" /></filter>
       </defs>
       {/* motion trail: red ghosts behind */}
-      {!reduce && [0.32, 0.18, 0.09].map((o, i) => (
+      {!reduce && [0.16, 0.07].map((o, i) => (
         <motion.g key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 + i * 0.1, duration: 0.8 }}>
-          <path d={RUNNER_PATH} fill="#e81828" fillOpacity={o} transform={`translate(${-(i + 1) * 70},${(i + 1) * 6})`}
+          <path d={RUNNER_PATH} fill="#e81828" fillOpacity={o} transform={`translate(${-(i + 1) * 55},${(i + 1) * 4})`}
             style={{ animation: `ghost ${0.62 + i * 0.05}s ease-in-out infinite` }} />
         </motion.g>
       ))}
       {/* soft glow */}
-      <motion.path d={RUNNER_PATH} fill="#fff" filter="url(#vh-glow)" initial={{ opacity: 0 }} animate={{ opacity: 0.35 }} transition={{ delay: 1.4, duration: 1 }} />
+      <motion.path d={RUNNER_PATH} fill="#fff" filter="url(#vh-glow)" initial={{ opacity: 0 }} animate={{ opacity: 0.18 }} transition={{ delay: 1.4, duration: 1 }} />
       {/* draw-on outline, then fill */}
       <motion.path d={RUNNER_PATH} fill="none" stroke="#fff" strokeWidth={6} strokeLinejoin="round"
         initial={reduce ? false : { pathLength: 0, opacity: 1 }} animate={{ pathLength: 1, opacity: 0 }}
         transition={{ pathLength: { duration: 1.6, ease: "easeInOut", delay: 0.5 }, opacity: { delay: 2.3, duration: 0.4 } }} />
       <motion.path d={RUNNER_PATH} fill="#fff" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.7 }} />
       {/* light sweep across the body */}
-      <rect width="100%" height="100%" fill="url(#vh-sheen)" clipPath="url(#vh-runner-clip)" opacity="0.55" />
+      <rect width="100%" height="100%" fill="url(#vh-sheen)" clipPath="url(#vh-runner-clip)" opacity="0.35" />
     </svg>
   );
 }
@@ -191,12 +188,8 @@ function InfinityIcon({ reduce }: { reduce: boolean }) {
 }
 
 const STREAKS = [
-  { top: 22, w: 26, h: 2, d: 1.6, delay: 0.2, red: false },
-  { top: 31, w: 40, h: 3, d: 1.2, delay: 0.9, red: true },
-  { top: 44, w: 18, h: 1, d: 1.9, delay: 0.4, red: false },
-  { top: 52, w: 34, h: 2, d: 1.4, delay: 1.3, red: false },
-  { top: 61, w: 46, h: 4, d: 1.1, delay: 0.6, red: true },
-  { top: 70, w: 22, h: 2, d: 1.7, delay: 1.8, red: false },
-  { top: 78, w: 30, h: 3, d: 1.3, delay: 0.1, red: true },
-  { top: 86, w: 16, h: 1, d: 2.0, delay: 1.1, red: false },
+  { top: 30, w: 30, h: 1, d: 2.4, delay: 0.4, red: false },
+  { top: 48, w: 22, h: 1, d: 2.9, delay: 1.5, red: false },
+  { top: 63, w: 36, h: 1, d: 2.2, delay: 0.9, red: false },
+  { top: 79, w: 18, h: 1, d: 3.1, delay: 2.0, red: false },
 ];
