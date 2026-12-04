@@ -58,7 +58,7 @@ export function Header() {
             <div className="ml-auto flex items-center gap-2 xl:ml-2">
               <Magnetic>
                 <button onClick={() => openInquiry()}
-                  className="group hidden items-center gap-2 rounded-full bg-alabaster px-5 py-3 text-sm font-medium text-obsidian transition-colors duration-300 hover:bg-gold hover:text-white sm:inline-flex">
+                  className="group hidden items-center gap-2 whitespace-nowrap rounded-full bg-alabaster px-5 py-3 text-[14px] 2xl:text-[15px] font-sport font-semibold uppercase italic tracking-[0.06em] text-obsidian transition-colors duration-300 hover:bg-gold hover:text-white sm:inline-flex">
                   Inquire / Partner <ArrowUpRight size={16} className="transition-transform duration-500 group-hover:rotate-45" />
                 </button>
               </Magnetic>
@@ -80,7 +80,7 @@ export function Header() {
 function DesktopItem({ item, active, open, onOpen, onClose }: { item: NavItem; active: boolean; open: boolean; onOpen: () => void; onClose: () => void }) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
-  const base = `whitespace-nowrap rounded-full px-3.5 py-2 text-sm transition-colors duration-300 ${active ? "text-gold" : "text-alabaster/80 hover:text-alabaster"}`;
+  const base = `whitespace-nowrap rounded-full px-2.5 py-2 text-[14px] 2xl:px-3.5 2xl:text-[15px] font-sport font-semibold uppercase italic tracking-[0.05em] transition-colors duration-300 ${active ? "text-gold" : "text-alabaster/80 hover:text-alabaster"}`;
 
   if (!item.children) return <Link href={item.href} className={base}>{item.label}</Link>;
 
@@ -142,7 +142,7 @@ function MobileMenu({ open, onClose, onInquire }: { open: boolean; onClose: () =
                     <button onClick={() => setExpanded((e) => (e === n.label ? null : n.label))} aria-expanded={expanded === n.label}
                       className="flex w-full items-baseline gap-4 py-4 text-left">
                       <span className="index-num text-xs">0{i + 1}.</span>
-                      <span className="display flex-1 text-[42px]">{n.label}</span>
+                      <span className="flex-1 font-sport text-[34px] font-bold uppercase italic leading-tight">{n.label}</span>
                       <ChevronDown size={20} className={`self-center text-gold transition-transform duration-300 ${expanded === n.label ? "rotate-180" : ""}`} />
                     </button>
                     <AnimatePresence initial={false}>
@@ -159,13 +159,13 @@ function MobileMenu({ open, onClose, onInquire }: { open: boolean; onClose: () =
                 ) : (
                   <Link href={n.href} onClick={onClose} className="flex items-baseline gap-4 py-4">
                     <span className="index-num text-xs">0{i + 1}.</span>
-                    <span className="display text-[42px]">{n.label}</span>
+                    <span className="font-sport text-[34px] font-bold uppercase italic leading-tight">{n.label}</span>
                   </Link>
                 )}
               </motion.div>
             ))}
             <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} onClick={onInquire}
-              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold py-4 font-medium text-white">
+              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold py-4 font-sport font-semibold uppercase italic tracking-[0.06em] text-white">
               Inquire / Partner <ArrowUpRight size={18} />
             </motion.button>
           </nav>
