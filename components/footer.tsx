@@ -16,7 +16,9 @@ export function Footer() {
       <div className="wrap">
         <div className="grid gap-16 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <Image src="/brand/iag-logo-dark.webp" alt="Infinity Athletic Group" width={904} height={751} sizes="200px" className="mb-10 h-auto w-[200px]" />
+            <span className="mb-10 inline-block rounded-3xl bg-white p-4">
+              <Image src="/brand/iag-logo-original.webp" alt="Infinity Athletic Group" width={960} height={805} sizes="260px" className="h-auto w-[240px]" />
+            </span>
             <p className="eyebrow mb-6">Infinity Athletic Group · Miami, FL</p>
             <h2 className="display text-[clamp(44px,7vw,112px)]">
               The next chapter<br /><em className="text-gold">starts here.</em>
