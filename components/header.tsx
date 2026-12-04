@@ -100,18 +100,18 @@ function DesktopItem({ item, active, open, onOpen, onClose }: { item: NavItem; a
         {open && (
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={{ duration: 0.28, ease }}
             className="absolute left-1/2 top-full z-10 -translate-x-1/2 pt-4">
-            <div className="min-w-[260px] border hairline bg-carbon/95 p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl">
-              <Link href={item.href} className="mb-1 flex items-center justify-between border-b hairline px-4 pb-3 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gold hover:text-gold-soft">
+            <div className="min-w-[300px] border hairline bg-carbon/95 p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+              <Link href={item.href} className="mb-1 flex items-center justify-between border-b hairline px-4 pb-3 pt-2 font-sport text-[13px] font-semibold uppercase italic tracking-[0.08em] text-gold hover:text-gold-soft">
                 {item.label} overview <ArrowUpRight size={12} />
               </Link>
               <ul>
                 {item.children.map((c, i) => (
                   <li key={c.href}>
-                    <Link href={c.href} className="group flex items-baseline gap-3 px-4 py-2.5 text-sm text-alabaster/80 transition-colors hover:bg-white/5 hover:text-alabaster">
+                    <Link href={c.href} className="group flex items-baseline gap-3 px-4 py-2.5 font-sport text-[16px] font-medium italic tracking-[0.01em] text-alabaster/80 transition-colors hover:bg-white/5 hover:text-alabaster">
                       <span className="index-num text-[10px]">0{i + 1}</span>
                       <span className="flex-1">
                         <span className="block">{c.label}</span>
-                        {c.note && <span className="block text-xs text-slate">{c.note}</span>}
+                        {c.note && <span className="block font-sans text-xs not-italic text-slate">{c.note}</span>}
                       </span>
                       <ArrowUpRight size={13} className="opacity-0 transition-opacity group-hover:opacity-100 text-gold" />
                     </Link>
@@ -149,7 +149,7 @@ function MobileMenu({ open, onClose, onInquire }: { open: boolean; onClose: () =
                       {expanded === n.label && (
                         <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.45, ease }} className="overflow-hidden pl-10">
                           {[{ label: `${n.label} overview`, href: n.href }, ...n.children].map((c) => (
-                            <li key={c.href}><Link href={c.href} onClick={onClose} className="block py-2.5 text-lg text-alabaster/80">{c.label}</Link></li>
+                            <li key={c.href}><Link href={c.href} onClick={onClose} className="block py-2.5 font-sport text-xl font-medium italic text-alabaster/80">{c.label}</Link></li>
                           ))}
                           <li className="h-3" />
                         </motion.ul>
