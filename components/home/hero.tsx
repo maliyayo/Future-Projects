@@ -93,11 +93,7 @@ export function Hero() {
 
       {/* ---- copy ---- */}
       <motion.div className="wrap relative flex min-h-[100svh] flex-col justify-center pb-[78vw] pt-28 sm:pb-24 sm:pt-32" style={reduce ? undefined : { y: copyY, opacity: copyFade }}>
-        <motion.div initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 1.1, ease, delay: 0.2 }}
-          className="w-[min(240px,52vw)]">
-          <Image src="/brand/iag-emblem-dark.webp" alt="Infinity Athletic Group" width={809} height={510} priority sizes="240px" className="h-auto w-full drop-shadow-[0_16px_32px_rgba(0,0,0,0.4)]" />
-        </motion.div>
-        <h1 className="display mt-10 text-[clamp(52px,7.6vw,124px)]">
+        <h1 className="display text-[clamp(56px,8vw,132px)]">
           <MaskLines delay={0.5} lines={["Built around", <em key="e" className="text-gold">the athlete.</em>]} />
         </h1>
         <motion.p initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 1 }}

@@ -84,3 +84,5 @@
 @media (prefers-reduced-motion: reduce) {
   .vh-anim, .vh-anim * { animation: none !important; }
 }
+
+.intro-seen .iag-intro { display: none !important; }

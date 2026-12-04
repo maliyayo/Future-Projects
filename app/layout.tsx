@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { InquiryProvider } from "@/components/inquiry";
+import { IntroSplash } from "@/components/intro-splash";
 import { site } from "@/lib/site";
 
 const sport = Saira({ subsets: ["latin"], weight: "variable", axes: ["wdth"], style: ["normal", "italic"], variable: "--font-saira", display: "swap" });
@@ -34,7 +35,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, addressCountry: site.address.country },
   };
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable} ${sport.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable} ${sport.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('iagIntro'))document.documentElement.classList.add('intro-seen')}catch(e){}" }} />
+      </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -42,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <IntroSplash />
         </InquiryProvider>
       </body>
     </html>
