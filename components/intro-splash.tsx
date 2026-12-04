@@ -51,7 +51,7 @@ export function IntroSplash() {
               exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.5, ease }}>
               <motion.div initial={reduce ? false : { opacity: 0, scale: 0.94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="w-full">
-                <Image src="/brand/iag-logo-light.webp" alt="Infinity Athletic Group" width={876} height={723} priority sizes="520px" className="h-auto w-full" />
+                <Image src="/brand/iag-logo-original.webp" alt="Infinity Athletic Group" width={960} height={805} priority sizes="520px" className="h-auto w-full" />
               </motion.div>
               <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.6 }}
                 className="mt-6 flex w-[92%] items-center gap-4">

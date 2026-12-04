@@ -65,7 +65,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t hairline py-8 text-xs text-slate">
           <span className="flex items-center gap-3">
-            <Image src="/brand/iag-emblem-dark.webp" alt="" width={809} height={510} sizes="48px" className="h-7 w-auto" />
+            <span className="block rounded-lg bg-white px-1.5 py-1"><Image src="/brand/iag-logo-original.webp" alt="" width={960} height={805} sizes="60px" className="h-9 w-auto" /></span>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </span>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2">
