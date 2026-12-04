@@ -30,6 +30,17 @@ export const nav: NavItem[] = [
       { label: "Concierge & Wealth", href: "/pillars/concierge" },
     ],
   },
+  {
+    label: "Our Approach",
+    href: "/approach",
+    children: [
+      { label: "Mission", href: "/approach#mission" },
+      { label: "Vision", href: "/approach#vision" },
+      { label: "Philosophy", href: "/approach#philosophy" },
+      { label: "Career Management", href: "/approach#career-management" },
+      { label: "Post-Career Planning", href: "/approach#post-career-planning" },
+    ],
+  },
   { label: "Case Studies", href: "/#case-studies" },
   {
     label: "Partnerships",
@@ -46,7 +57,7 @@ export const nav: NavItem[] = [
     children: [
       { label: "Founder Story", href: "/about/founder" },
       { label: "Meet the Team", href: "/team" },
-      { label: "Our Approach", href: "/about" },
+      { label: "About IAG", href: "/about" },
     ],
   },
 ];

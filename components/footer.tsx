@@ -32,7 +32,7 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-3">
             {[
-              { h: "Firm", links: [["About", "/about"], ["Founder Story", "/about/founder"], ["Meet the Team", "/team"], ["Partnerships", "/partnerships"], ["Case Studies", "/#case-studies"], ["Contact", "/#contact"]] },
+              { h: "Firm", links: [["About", "/about"], ["Our Approach", "/approach"], ["Founder Story", "/about/founder"], ["Meet the Team", "/team"], ["Partnerships", "/partnerships"], ["Case Studies", "/#case-studies"], ["Contact", "/#contact"]] },
               { h: "Four Pillars", links: pillars.map((p) => [p.short, `/pillars/${p.slug}`]) },
               { h: "Roster", links: athletes.map((a) => [a.name, `/athletes/${a.slug}`]) },
             ].map((col) => (

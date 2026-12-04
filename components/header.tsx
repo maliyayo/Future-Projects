@@ -48,14 +48,14 @@ export function Header() {
               </span>
             </Link>
 
-            <nav aria-label="Primary" className="ml-auto hidden items-center gap-0.5 lg:flex" onMouseLeave={() => setOpenDrop(null)}>
+            <nav aria-label="Primary" className="ml-auto hidden items-center gap-0.5 xl:flex" onMouseLeave={() => setOpenDrop(null)}>
               {nav.map((n) => (
                 <DesktopItem key={n.label} item={n} active={isActive(n)} open={openDrop === n.label}
                   onOpen={() => setOpenDrop(n.label)} onClose={() => setOpenDrop((o) => (o === n.label ? null : o))} />
               ))}
             </nav>
 
-            <div className="ml-auto flex items-center gap-2 lg:ml-2">
+            <div className="ml-auto flex items-center gap-2 xl:ml-2">
               <Magnetic>
                 <button onClick={() => openInquiry()}
                   className="group hidden items-center gap-2 rounded-full bg-alabaster px-5 py-3 text-sm font-medium text-obsidian transition-colors duration-300 hover:bg-gold hover:text-white sm:inline-flex">
@@ -63,7 +63,7 @@ export function Header() {
                 </button>
               </Magnetic>
               <button onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="mobile-menu" aria-label={menu ? "Close menu" : "Open menu"}
-                className="relative grid h-11 w-11 place-items-center rounded-full border hairline lg:hidden">
+                className="relative grid h-11 w-11 place-items-center rounded-full border hairline xl:hidden">
                 <span className={`absolute h-px w-4 bg-alabaster transition-transform duration-500 ${menu ? "rotate-45" : "-translate-y-[3px]"}`} />
                 <span className={`absolute h-px w-4 bg-alabaster transition-transform duration-500 ${menu ? "-rotate-45" : "translate-y-[3px]"}`} />
               </button>
@@ -80,7 +80,7 @@ export function Header() {
 function DesktopItem({ item, active, open, onOpen, onClose }: { item: NavItem; active: boolean; open: boolean; onOpen: () => void; onClose: () => void }) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
-  const base = `rounded-full px-3.5 py-2 text-sm transition-colors duration-300 ${active ? "text-gold" : "text-alabaster/80 hover:text-alabaster"}`;
+  const base = `whitespace-nowrap rounded-full px-3.5 py-2 text-sm transition-colors duration-300 ${active ? "text-gold" : "text-alabaster/80 hover:text-alabaster"}`;
 
   if (!item.children) return <Link href={item.href} className={base}>{item.label}</Link>;
 
@@ -131,7 +131,7 @@ function MobileMenu({ open, onClose, onInquire }: { open: boolean; onClose: () =
   return (
     <AnimatePresence>
       {open && (
-        <motion.div id="mobile-menu" className="fixed inset-0 z-[60] overflow-y-auto bg-obsidian lg:hidden"
+        <motion.div id="mobile-menu" className="fixed inset-0 z-[60] overflow-y-auto bg-obsidian xl:hidden"
           initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.7, ease }}>
           <nav aria-label="Mobile" className="wrap flex min-h-full flex-col justify-center gap-1 pb-10 pt-28">
