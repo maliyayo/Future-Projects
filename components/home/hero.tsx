@@ -23,8 +23,8 @@ export function Hero() {
           <source src="/video/hero-wide.mp4" type="video/mp4" />
         </video>
       </motion.div>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,9,11,0.55)_0%,rgba(9,9,11,0.35)_40%,rgba(9,9,11,0.96)_100%)]" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_0%_100%,rgba(9,9,11,0.9),transparent)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,22,51,0.55)_0%,rgba(10,22,51,0.35)_40%,rgba(10,22,51,0.96)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_0%_100%,rgba(10,22,51,0.9),transparent)]" />
 
       <motion.div style={reduce ? undefined : { opacity: fade }} className="wrap relative pb-16 pt-40 sm:pb-20">
         <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.5 }} className="eyebrow mb-8 flex items-center gap-3">
@@ -41,7 +41,7 @@ export function Hero() {
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 1.25 }} className="flex flex-wrap gap-3">
             <Magnetic>
-              <Link href="/#roster" className="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-4 font-medium text-obsidian transition-colors duration-500 hover:bg-gold-soft">
+              <Link href="/#roster" className="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-4 font-medium text-white transition-colors duration-500 hover:bg-gold-soft">
                 Explore the Roster <ArrowRight size={18} className="transition-transform duration-500 group-hover:translate-x-1" />
               </Link>
             </Magnetic>

@@ -19,14 +19,16 @@ npm run build    # production build; all routes are statically prerendered
 | `/about` | IAG story, Shaheed Samuel, boutique vs. mega-agency, team |
 | `/athletes` | Redirects to `/#roster` |
 
-## Design system: "Obsidian Editorial"
+## Design system: "Midnight Navy" (IAG logo colors)
 | Token | Hex | Use |
 |---|---|---|
-| Obsidian / Carbon | `#09090B` / `#0F1115` | Canvas |
-| Paper | `#F8F8F6` | Editorial light sections |
-| Alabaster | `#F4F4F5` | Primary text |
-| Slate | `#9CA3AF` | Secondary text |
-| Champagne gold | `#C8A96E` (`#9C8048` on light) | Index numbers, borders, hovers, CTAs |
+| Obsidian / Carbon / Graphite | `#0A1633` / `#0F1E44` / `#16285A` | Navy canvas and raised surfaces |
+| Paper / Bone | `#FFFFFF` / `#EEF2F9` | Light editorial sections |
+| Alabaster | `#FFFFFF` | Primary text on navy |
+| Slate | `#A9B6D3` | Secondary text |
+| Gold token (now logo red) | `#E81828` (`#C8101F` on light, `#FF4B57` hover) | Accent words, buttons, index numbers, lines |
+
+Token names are historical (`gold` = accent); the values are the logo's red, navy and white.
 
 Type: **Cormorant Garamond** (display and quotes), **Inter** (body), **JetBrains Mono** with tabular numerals (index numbers and stats).
 

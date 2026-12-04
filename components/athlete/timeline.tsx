@@ -33,7 +33,7 @@ export function Timeline({ items }: { items: Milestone[] }) {
       </div>
       <label htmlFor={`${id}-scrub`} className="sr-only">Scrub through career milestones</label>
       <input id={`${id}-scrub`} type="range" min={0} max={items.length - 1} step={1} value={i} onChange={(e) => setI(Number(e.target.value))}
-        className="mt-4 w-full cursor-grab accent-[#9c8048] active:cursor-grabbing" aria-valuetext={`${m.date ?? m.year}: ${m.title}`} />
+        className="mt-4 w-full cursor-grab accent-[#c8101f] active:cursor-grabbing" aria-valuetext={`${m.date ?? m.year}: ${m.title}`} />
 
       <div className="mt-10 grid gap-8 border-t hairline-dark pt-10 md:grid-cols-[auto_1fr]">
         <AnimatePresence mode="wait">

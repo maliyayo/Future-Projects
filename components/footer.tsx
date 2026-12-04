@@ -21,7 +21,7 @@ export function Footer() {
               The next chapter<br /><em className="text-gold">starts here.</em>
             </h2>
             <Magnetic className="mt-10">
-              <button onClick={() => openInquiry()} className="group inline-flex items-center gap-3 rounded-full border border-gold px-7 py-4 text-gold transition-colors duration-500 hover:bg-gold hover:text-obsidian">
+              <button onClick={() => openInquiry()} className="group inline-flex items-center gap-3 rounded-full border border-gold px-7 py-4 text-gold transition-colors duration-500 hover:bg-gold hover:text-white">
                 Start an inquiry <ArrowUpRight size={18} className="transition-transform duration-500 group-hover:rotate-45" />
               </button>
             </Magnetic>
@@ -60,7 +60,7 @@ export function Footer() {
           <span className="text-sm text-slate">Boutique, hands-on representation built around the athlete.</span>
         </div>
 
-        <div aria-hidden className="pointer-events-none select-none py-6 text-center font-serif text-[22vw] leading-[0.8] tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(200,169,110,0.35)]">
+        <div aria-hidden className="pointer-events-none select-none py-6 text-center font-serif text-[22vw] leading-[0.8] tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(232,24,40,0.35)]">
           Infinity
         </div>
 

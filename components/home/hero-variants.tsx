@@ -13,7 +13,7 @@ function Ctas({ light = false }: { light?: boolean }) {
   return (
     <div className="flex flex-wrap gap-3">
       <Magnetic>
-        <Link href="/#roster" className={`group inline-flex items-center gap-3 rounded-full px-7 py-4 font-medium transition-colors duration-500 ${light ? "bg-obsidian text-paper hover:bg-carbon" : "bg-gold text-obsidian hover:bg-gold-soft"}`}>
+        <Link href="/#roster" className={`group inline-flex items-center gap-3 rounded-full px-7 py-4 font-medium transition-colors duration-500 ${light ? "bg-obsidian text-paper hover:bg-carbon" : "bg-gold text-white hover:bg-gold-soft"}`}>
           Explore the Roster <ArrowRight size={18} className="transition-transform duration-500 group-hover:translate-x-1" />
         </Link>
       </Magnetic>
@@ -48,7 +48,7 @@ export function HeroSplit() {
       <motion.div initial={{ clipPath: "inset(0 0 0 100%)" }} animate={{ clipPath: "inset(0 0 0 0%)" }} transition={{ duration: 1.4, ease, delay: 0.2 }}
         className="relative min-h-[60vh] overflow-hidden lg:m-4 lg:ml-0 lg:min-h-0">
         <Video />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(9,9,11,0.9))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(10,22,51,0.9))]" />
         <div className="absolute inset-x-6 bottom-6 grid grid-cols-2 gap-px border hairline bg-white/10 backdrop-blur">
           {[["UDFA → $10.5M", "Quinton Dunbar, Washington"], ["270 · 3,830", "Rashad Greene, FSU record holder"]].map(([v, l]) => (
             <div key={l} className="bg-obsidian/70 p-5">
@@ -66,11 +66,11 @@ export function HeroSplit() {
 export function HeroPortal() {
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col items-center overflow-hidden bg-obsidian pt-28 text-center" aria-label="Introduction">
-      <span aria-hidden className="pointer-events-none absolute top-[9%] -z-10 select-none font-serif text-[30vw] leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(200,169,110,0.16)]">Infinity</span>
+      <span aria-hidden className="pointer-events-none absolute top-[9%] -z-10 select-none font-serif text-[30vw] leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(232,24,40,0.16)]">Infinity</span>
       <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.6, ease }}
         className="relative mt-6 h-[38vh] w-[min(420px,72vw)] overflow-hidden rounded-t-full border border-gold/40">
         <Video />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,transparent,rgba(9,9,11,0.55))]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,transparent,rgba(10,22,51,0.55))]" />
       </motion.div>
       <div className="wrap mt-10 flex flex-col items-center pb-16">
         <p className="eyebrow mb-6">Infinity Athletic Group · Miami, FL</p>
@@ -93,7 +93,7 @@ export function HeroRoster() {
         {athletes.map((a, i) => (
           <motion.div key={a.slug} initial={{ y: i ? "-100%" : "100%" }} animate={{ y: 0 }} transition={{ duration: 1.4, ease, delay: 0.1 * i }} className="relative overflow-hidden">
             <Image src={a.altImage} alt="" fill priority sizes="50vw" className="object-cover opacity-60 grayscale" style={{ objectPosition: "50% 20%" }} />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,9,11,0.3),rgba(9,9,11,0.95))] mix-blend-multiply" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,22,51,0.3),rgba(10,22,51,0.95))] mix-blend-multiply" />
             <div className="absolute inset-0 bg-gold/10 mix-blend-color" />
             <Link href={`/athletes/${a.slug}`} className="absolute bottom-8 left-6 right-6 hidden text-left sm:block">
               <span className="index-num text-xs">{a.index}.</span>
@@ -133,7 +133,7 @@ export function HeroLight() {
       <motion.div initial={{ clipPath: "inset(0 50% 0 50%)" }} animate={{ clipPath: "inset(0 0% 0 0%)" }} transition={{ duration: 1.5, ease, delay: 0.4 }}
         className="relative aspect-[21/9] w-full overflow-hidden bg-obsidian sm:aspect-[2.6/1]">
         <Video />
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[linear-gradient(transparent,rgba(9,9,11,0.8))] px-[clamp(16px,4vw,56px)] pb-5 pt-12 font-mono text-[11px] uppercase tracking-[0.2em] text-paper">
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[linear-gradient(transparent,rgba(10,22,51,0.8))] px-[clamp(16px,4vw,56px)] pb-5 pt-12 font-mono text-[11px] uppercase tracking-[0.2em] text-paper">
           <span>NFLPA Certified · Since 2012</span><span className="hidden sm:inline">Miami · National reach</span>
         </div>
       </motion.div>

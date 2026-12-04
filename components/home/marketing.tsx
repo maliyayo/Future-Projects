@@ -47,7 +47,7 @@ export function Marketing() {
         </ul>
         <Reveal className="relative aspect-[16/10] overflow-hidden">
           <Image src="/img/basketball.webp" alt="A player rising for a shot in front of a packed arena" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
-          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-4 bg-[linear-gradient(transparent,rgba(9,9,11,0.9))] p-6 pt-16">
+          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-4 bg-[linear-gradient(transparent,rgba(10,22,51,0.9))] p-6 pt-16">
             <InquireButton type="Endorsement / Sponsorship" label="Partner with IAG talent" variant="gold" />
             <Link href="/pillars/brand" className="group inline-flex items-center gap-2 text-sm text-alabaster">
               Brand & Content <ArrowRight size={16} className="text-gold transition-transform group-hover:translate-x-1" />

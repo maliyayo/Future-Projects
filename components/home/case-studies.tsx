@@ -70,7 +70,7 @@ export function CaseStudies() {
               <button onClick={() => setActive(c.id)} className="group block w-full text-left">
                 <motion.div layoutId={`case-img-${c.id}`} className="relative aspect-[4/3] overflow-hidden">
                   <Image src={c.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover grayscale transition duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105 group-hover:grayscale-0" />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(9,9,11,0.92))]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(10,22,51,0.92))]" />
                   <span className="index-num absolute left-5 top-5 text-xs">0{i + 1}.</span>
                   <div className="absolute inset-x-5 bottom-5">
                     <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">{c.tag} · {c.athlete}</p>
@@ -104,7 +104,7 @@ export function CaseStudies() {
                 <h3 id="case-title" className="display mt-4 text-5xl">{cs.title}</h3>
                 <p className="mt-3 font-mono text-xl text-gold tabular-nums">{cs.stat}</p>
                 <div className="mt-6 grid gap-4 text-alabaster/80">{cs.body.map((p) => <p key={p}>{p}</p>)}</div>
-                <Link href={`/athletes/${cs.slug}`} onClick={() => setActive(null)} className="mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-obsidian hover:bg-gold-soft">
+                <Link href={`/athletes/${cs.slug}`} onClick={() => setActive(null)} className="mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-white hover:bg-gold-soft">
                   View {cs.athlete.split(" ")[0]}&apos;s full profile <ArrowUpRight size={16} />
                 </Link>
               </div>

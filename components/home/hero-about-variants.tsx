@@ -33,7 +33,7 @@ function Ctas() {
   return (
     <div className="flex flex-wrap gap-3">
       <Magnetic>
-        <Link href="/#roster" className="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-4 font-medium text-obsidian transition-colors hover:bg-gold-soft">
+        <Link href="/#roster" className="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-4 font-medium text-white transition-colors hover:bg-gold-soft">
           Explore the Roster <ArrowRight size={18} className="transition-transform duration-500 group-hover:translate-x-1" />
         </Link>
       </Magnetic>
@@ -51,7 +51,7 @@ export function HeroStatement() {
   return (
     <section className="grain relative isolate flex min-h-[100svh] items-end overflow-hidden bg-obsidian" aria-label="Introduction">
       <div className="absolute inset-0 -z-20"><Video /></div>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,9,11,0.55),rgba(9,9,11,0.97)_78%)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,22,51,0.55),rgba(10,22,51,0.97)_78%)]" />
       <div className="wrap pb-16 pt-40">
         <h1 className="display text-[clamp(48px,8.2vw,140px)]">
           <MaskLines delay={0.3} lines={["Infinity Athletic", <>Group <span className="text-gold">(IAG)</span></>]} />
@@ -86,7 +86,7 @@ export function HeroManifesto() {
     <div ref={ref} className="relative h-[260vh] bg-obsidian" aria-label="Introduction">
       <section className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
         <motion.div className="absolute inset-0" style={reduce ? { opacity: 0.2 } : { opacity: videoOpacity }}><Video /></motion.div>
-        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_50%,rgba(9,9,11,0.55),rgba(9,9,11,0.95))]" />
+        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_50%,rgba(10,22,51,0.55),rgba(10,22,51,0.95))]" />
         <div className="wrap relative">
           <p className="eyebrow mb-8">About Infinity Athletic Group</p>
           <h1 className="font-serif text-[clamp(22px,2.6vw,40px)] font-medium leading-[1.32] text-alabaster">
@@ -116,7 +116,7 @@ export function HeroCards() {
   return (
     <section className="grain relative isolate overflow-hidden bg-obsidian pb-16 pt-36" aria-label="Introduction">
       <div className="absolute inset-0 -z-20 h-[78%]"><Video /></div>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,9,11,0.5),rgba(9,9,11,0.85)_55%,#09090b_78%)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,22,51,0.5),rgba(10,22,51,0.85)_55%,#0a1633_78%)]" />
       <div className="wrap">
         <p className="eyebrow mb-6">{ABOUT.lead}</p>
         <h1 className="display max-w-[18ch] text-[clamp(44px,6.4vw,104px)]">
@@ -146,7 +146,7 @@ export function HeroGlass() {
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-obsidian py-32" aria-label="Introduction">
       <div className="absolute inset-0 -z-20"><Video /></div>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,9,11,0.85),rgba(9,9,11,0.35))]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(10,22,51,0.85),rgba(10,22,51,0.35))]" />
       <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_0.95fr]">
         <div>
           <p className="eyebrow mb-6">Miami · NFLPA Certified</p>
@@ -178,7 +178,7 @@ export function HeroRotating() {
   return (
     <section className="grain relative isolate flex min-h-[100svh] items-end overflow-hidden bg-obsidian" aria-label="Introduction">
       <div className="absolute inset-0 -z-20"><Video /></div>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,9,11,0.45),rgba(9,9,11,0.96)_75%)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,22,51,0.45),rgba(10,22,51,0.96)_75%)]" />
       <div className="wrap pb-16 pt-40">
         <p className="eyebrow mb-6">{ABOUT.lead}</p>
         <h1 className="display text-[clamp(46px,7.4vw,124px)]">
@@ -208,7 +208,7 @@ export function HeroEditorial() {
       <div aria-hidden className="absolute inset-x-0 top-0 h-[84px] bg-obsidian" />
       <motion.div initial={{ clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ duration: 1.4, ease }} className="relative min-h-[46vh] overflow-hidden bg-obsidian">
         <Video />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgba(9,9,11,0.7))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgba(10,22,51,0.7))]" />
         <div className="absolute bottom-6 left-6 flex gap-2">
           {["/img/quinton-1.webp", "/img/rashad-1.webp"].map((s) => (
             <span key={s} className="relative block h-16 w-16 overflow-hidden rounded-full border-2 border-paper"><Image src={s} alt="" fill sizes="64px" className="object-cover" /></span>

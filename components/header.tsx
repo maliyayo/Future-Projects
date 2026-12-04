@@ -59,7 +59,7 @@ export function Header() {
             <div className="ml-auto flex items-center gap-2 lg:ml-2">
               <Magnetic>
                 <button onClick={() => openInquiry()}
-                  className="group hidden items-center gap-2 rounded-full bg-alabaster px-5 py-3 text-sm font-medium text-obsidian transition-colors duration-300 hover:bg-gold sm:inline-flex">
+                  className="group hidden items-center gap-2 rounded-full bg-alabaster px-5 py-3 text-sm font-medium text-obsidian transition-colors duration-300 hover:bg-gold hover:text-white sm:inline-flex">
                   Inquire / Partner <ArrowUpRight size={16} className="transition-transform duration-500 group-hover:rotate-45" />
                 </button>
               </Magnetic>
@@ -166,7 +166,7 @@ function MobileMenu({ open, onClose, onInquire }: { open: boolean; onClose: () =
               </motion.div>
             ))}
             <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} onClick={onInquire}
-              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold py-4 font-medium text-obsidian">
+              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold py-4 font-medium text-white">
               Inquire / Partner <ArrowUpRight size={18} />
             </motion.button>
           </nav>

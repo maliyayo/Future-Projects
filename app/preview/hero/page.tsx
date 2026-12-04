@@ -32,7 +32,7 @@ export default async function HeroPreview({ searchParams }: { searchParams: Prom
         <div className="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full border border-gold/40 bg-obsidian/90 p-1.5 shadow-2xl backdrop-blur-xl">
           {options.map((o) => (
             <a key={o.k} href={`/preview/hero?v=${o.k}`} aria-current={o.k === current.k ? "page" : undefined}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors ${o.k === current.k ? "bg-gold text-obsidian" : "text-alabaster/80 hover:text-alabaster"}`}>
+              className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors ${o.k === current.k ? "bg-gold text-white" : "text-alabaster/80 hover:text-alabaster"}`}>
               {o.label}
             </a>
           ))}

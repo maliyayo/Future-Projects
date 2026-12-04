@@ -76,7 +76,7 @@ export function Pillars() {
                   initial={{ clipPath: "inset(100% 0 0 0)", scale: 1.15 }} animate={{ clipPath: "inset(0% 0 0 0)", scale: 1 }} exit={{ opacity: 0.4 }}
                   transition={{ duration: 1, ease }}>
                   <Image src={pillars[open].image} alt={pillars[open].alt} fill sizes="40vw" className="object-cover" style={{ objectPosition: pillars[open].focus }} />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(9,9,11,0.8))]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(10,22,51,0.8))]" />
                 </motion.div>
               </AnimatePresence>
               <div className="absolute inset-x-6 bottom-6 flex items-end justify-between text-paper">

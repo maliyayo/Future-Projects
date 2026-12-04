@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 /* =========================================================
-   IAG design system: "Obsidian Editorial"
-   Obsidian canvas · alabaster type · champagne-gold signal
+   IAG design system: "Midnight Navy" (logo colors)
+   Navy canvas · white type · logo-red signal
    ========================================================= */
 @theme {
-  --color-obsidian: #09090b;
-  --color-carbon: #0f1115;
-  --color-graphite: #16181d;
-  --color-steel: #23262d;
-  --color-paper: #f8f8f6;
-  --color-bone: #ecebe6;
-  --color-alabaster: #f4f4f5;
-  --color-slate: #9ca3af;
-  --color-slate-dark: #5b616e;
-  --color-gold: #c8a96e;
-  --color-gold-soft: #e3cf9f;
-  --color-gold-deep: #9c8048;
+  --color-obsidian: #0a1633;
+  --color-carbon: #0f1e44;
+  --color-graphite: #16285a;
+  --color-steel: #203878;
+  --color-paper: #ffffff;
+  --color-bone: #eef2f9;
+  --color-alabaster: #ffffff;
+  --color-slate: #a9b6d3;
+  --color-slate-dark: #4b5a7c;
+  --color-gold: #e81828;
+  --color-gold-soft: #ff4b57;
+  --color-gold-deep: #c8101f;
   --color-logo-blue: #203878;
   --color-logo-red: #e81828;
 
@@ -39,7 +39,7 @@
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
-  ::selection { background: var(--color-gold); color: var(--color-obsidian); }
+  ::selection { background: var(--color-gold); color: #fff; }
   :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
   img, video { display: block; max-width: 100%; }
   button { cursor: pointer; }

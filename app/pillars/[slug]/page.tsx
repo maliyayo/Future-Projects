@@ -83,14 +83,14 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
               <p className="eyebrow mb-5">From the roster</p>
               <p className="display text-[clamp(28px,3.4vw,48px)] leading-[1.08]">{p.proof.line}</p>
             </div>
-            <Link href={`/athletes/${p.proof.slug}`} className="group inline-flex items-center gap-3 rounded-full border border-gold px-7 py-4 text-gold transition-colors hover:bg-gold hover:text-obsidian">
+            <Link href={`/athletes/${p.proof.slug}`} className="group inline-flex items-center gap-3 rounded-full border border-gold px-7 py-4 text-gold transition-colors hover:bg-gold hover:text-white">
               {p.proof.athlete}&apos;s profile <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </section>
       )}
 
-      <section className="bg-gold text-obsidian">
+      <section className="bg-gold text-white">
         <div className="wrap flex flex-col items-start justify-between gap-8 py-14 lg:flex-row lg:items-center">
           <h2 className="display max-w-3xl text-[clamp(30px,3.6vw,54px)] leading-[1.02]">Talk to Shaheed about <em>{p.title.toLowerCase()}.</em></h2>
           <InquireButton type={p.slug === "brand" ? "Endorsement / Sponsorship" : p.slug === "community" ? "Camp / Community Event" : "Representation"} label="Start the conversation" />

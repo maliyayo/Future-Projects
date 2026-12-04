@@ -113,7 +113,7 @@ export function InquiryForm({ defaultAthlete, defaultType, autoFocus }: { defaul
   if (sent) {
     return (
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} className="border hairline p-8" role="status">
-        <div className="mb-6 grid h-14 w-14 place-items-center rounded-full bg-gold text-obsidian"><Check /></div>
+        <div className="mb-6 grid h-14 w-14 place-items-center rounded-full bg-gold text-white"><Check /></div>
         <h3 className="display mb-3 text-3xl">Your inquiry is ready to send.</h3>
         <p className="text-slate">
           Your email app should have opened with everything filled in. Just hit send. If it didn&apos;t open,{" "}
@@ -170,7 +170,7 @@ export function InquiryForm({ defaultAthlete, defaultType, autoFocus }: { defaul
         {err("message")}
       </div>
       <div className="flex flex-wrap items-center gap-6">
-        <button type="submit" className="group inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 font-medium text-obsidian transition hover:bg-gold-soft">
+        <button type="submit" className="group inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 font-medium text-white transition hover:bg-gold-soft">
           Send Inquiry <ArrowRight size={18} className="transition-transform duration-500 group-hover:translate-x-1" />
         </button>
         <p className="text-xs text-slate">Confidential. Opens in your email app, ready to send.</p>

@@ -105,7 +105,7 @@ export default function AboutPage() {
             ].map((c) => (
               <Link key={c.href} href={c.href} className="group relative block min-h-[340px] overflow-hidden border hairline">
                 <Image src={c.img} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover opacity-30 grayscale transition duration-[1200ms] group-hover:scale-105 group-hover:opacity-45" />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(9,9,11,0.95))]" />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(10,22,51,0.95))]" />
                 <div className="absolute inset-x-8 bottom-8">
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">{c.k}</p>
                   <h3 className="display mt-4 text-4xl">{c.t}</h3>
@@ -122,7 +122,7 @@ export default function AboutPage() {
         <div className="wrap flex flex-wrap items-center justify-between gap-8">
           <h2 className="display text-[clamp(36px,4.6vw,72px)]">Meet the <em className="text-gold">roster.</em></h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/#roster" className="group inline-flex items-center gap-3 rounded-full border border-gold px-7 py-4 text-gold transition-colors hover:bg-gold hover:text-obsidian">
+            <Link href="/#roster" className="group inline-flex items-center gap-3 rounded-full border border-gold px-7 py-4 text-gold transition-colors hover:bg-gold hover:text-white">
               Explore the Roster <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <AboutCTA />

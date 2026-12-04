@@ -18,7 +18,7 @@ export function AthleteHero({ a }: { a: Athlete }) {
   return (
     <section ref={ref} className="grain relative isolate overflow-hidden bg-obsidian pt-28">
       <motion.span aria-hidden style={reduce ? undefined : { y: numY }}
-        className="pointer-events-none absolute -right-[4vw] top-10 -z-10 select-none font-serif text-[clamp(280px,48vw,760px)] leading-none text-transparent [-webkit-text-stroke:1px_rgba(200,169,110,0.28)]">
+        className="pointer-events-none absolute -right-[4vw] top-10 -z-10 select-none font-serif text-[clamp(280px,48vw,760px)] leading-none text-transparent [-webkit-text-stroke:1px_rgba(232,24,40,0.28)]">
         {a.number}
       </motion.span>
 
@@ -55,7 +55,7 @@ export function AthleteHero({ a }: { a: Athlete }) {
             <motion.div className="absolute inset-[-6%_0]" style={reduce ? undefined : { y: imgY }}>
               <Image src={a.portrait} alt={a.portraitAlt} fill priority sizes="(min-width:1024px) 52vw, 100vw" className="object-cover" style={{ objectPosition: a.heroFocus }} />
             </motion.div>
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(9,9,11,0.85))]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(10,22,51,0.85))]" />
             <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
               <span className="rounded-full border border-gold/50 bg-obsidian/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold backdrop-blur">No. {a.number} · {a.numberNote}</span>
             </div>

@@ -14,7 +14,7 @@ export function PageHero({ eyebrow, lead, em, lede, image, imageAlt, focus, chil
       {image && (
         <div className="absolute inset-0 -z-10">
           <Image src={image} alt={imageAlt ?? ""} fill priority sizes="100vw" className="object-cover opacity-35" style={{ objectPosition: focus }} />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,9,11,0.6),rgba(9,9,11,0.97))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,22,51,0.6),rgba(10,22,51,0.97))]" />
         </div>
       )}
       <div className="wrap">

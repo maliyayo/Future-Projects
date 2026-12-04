@@ -118,7 +118,7 @@ export function Media({ a }: { a: Athlete }) {
             const inner = m.image ? (
               <figure className="group relative h-full min-h-[260px] overflow-hidden">
                 <Image src={m.image} alt={m.title} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105" style={{ objectPosition: a.heroFocus }} />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgba(9,9,11,0.9))] p-5 pt-16">
+                <figcaption className="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgba(10,22,51,0.9))] p-5 pt-16">
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">{m.kind}</span>
                   <span className="mt-1 block text-alabaster">{m.title}</span>
                 </figcaption>
@@ -147,7 +147,7 @@ export function Media({ a }: { a: Athlete }) {
 export function BookingBar({ a }: { a: Athlete }) {
   const { openInquiry } = useInquiry();
   return (
-    <section className="relative overflow-hidden bg-gold text-obsidian">
+    <section className="relative overflow-hidden bg-gold text-white">
       <div className="wrap flex flex-col items-start justify-between gap-8 py-14 lg:flex-row lg:items-center">
         <h2 className="display max-w-3xl text-[clamp(30px,3.6vw,54px)] leading-[1.02]">
           Inquire about appearances, endorsements & partnerships for <em>{a.name}</em>
@@ -168,7 +168,7 @@ export function NextAthlete({ next }: { next: Athlete }) {
     <Link href={`/athletes/${next.slug}`} className="group relative block overflow-hidden bg-obsidian">
       <div className="absolute inset-0">
         <Image src={next.portrait} alt="" fill sizes="100vw" className="object-cover opacity-30 grayscale transition duration-[1400ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105 group-hover:opacity-60 group-hover:grayscale-0" style={{ objectPosition: next.heroFocus }} />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,9,11,0.95),rgba(9,9,11,0.4))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,22,51,0.95),rgba(10,22,51,0.4))]" />
       </div>
       <div className="wrap relative flex flex-wrap items-end justify-between gap-8 py-24 sm:py-32">
         <div>
@@ -176,7 +176,7 @@ export function NextAthlete({ next }: { next: Athlete }) {
           <p className="display text-[clamp(52px,8vw,136px)]">{next.first} <em className="text-gold">{next.last}</em></p>
           <p className="mt-4 text-slate">{next.position} · {next.college}</p>
         </div>
-        <motion.span className="grid h-20 w-20 place-items-center rounded-full border border-gold text-gold transition-colors duration-500 group-hover:bg-gold group-hover:text-obsidian">
+        <motion.span className="grid h-20 w-20 place-items-center rounded-full border border-gold text-gold transition-colors duration-500 group-hover:bg-gold group-hover:text-white">
           <ArrowRight size={28} className="transition-transform duration-500 group-hover:translate-x-1" />
         </motion.span>
       </div>
