@@ -41,7 +41,6 @@ export const nav: NavItem[] = [
       { label: "Post-Career Planning", href: "/approach#post-career-planning" },
     ],
   },
-  { label: "Case Studies", href: "/#case-studies" },
   {
     label: "Partnerships",
     href: "/partnerships",
