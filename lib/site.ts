@@ -13,14 +13,6 @@ export type NavItem = { label: string; href: string; children?: { label: string;
 
 export const nav: NavItem[] = [
   {
-    label: "Roster",
-    href: "/#roster",
-    children: [
-      { label: "Quinton Dunbar", href: "/athletes/quinton-dunbar", note: "Cornerback · Washington" },
-      { label: "Rashad Greene", href: "/athletes/rashad-greene", note: "Wide Receiver · Jacksonville" },
-    ],
-  },
-  {
     label: "Four Pillars",
     href: "/#what-we-do",
     children: [
