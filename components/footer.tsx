@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, MapPin, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { athletes } from "@/lib/athletes";
 import { site } from "@/lib/site";
 import { pillars } from "@/lib/pillars";
@@ -43,11 +43,7 @@ export function Footer() {
                 </ul>
               </div>
             ))}
-            <div className="col-span-2 grid gap-4 border-t hairline pt-8 sm:col-span-3 sm:grid-cols-2">
-              <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 text-alabaster/80 hover:text-alabaster">
-                <MapPin size={18} className="mt-0.5 shrink-0 text-gold" />
-                <span>Headquarters<br />{site.address.street}<br />{site.address.city}, {site.address.region}</span>
-              </a>
+            <div className="col-span-2 grid gap-4 border-t hairline pt-8 sm:col-span-3">
               <a href={`mailto:${site.email}`} className="flex gap-3 text-alabaster/80 hover:text-alabaster">
                 <Mail size={18} className="mt-0.5 shrink-0 text-gold" />
                 <span>Direct line<br />{site.email}</span>

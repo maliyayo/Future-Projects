@@ -4,8 +4,7 @@ export const site = {
   url: "https://www.iathleticg.com",
   email: "shaheed@iathleticg.com",
   founder: "Shaheed Samuel",
-  address: { street: "1037 NW 3rd Ave", city: "Miami", region: "FL", country: "US" },
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=1037+NW+3rd+Ave+Miami+FL",
+  address: { city: "Miami", region: "FL", country: "US" },
   tagline: "On the field. Off the field. And beyond.",
 };
 

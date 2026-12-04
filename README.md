@@ -42,7 +42,7 @@ Both forms (the homepage form and the slide-in drawer) validate input, then open
 
 ## Before launch (client to confirm)
 1. **Representation wording.** The site calls both athletes "IAG Client". The NFLPA profile shows no current contracts, and a 2021 ESPN report named a different agency for Dunbar's Detroit deal. Confirm the athletes approve being featured and that IAG can field appearance and endorsement inquiries for them.
-2. **Street address.** 1037 NW 3rd Ave was supplied by the client; public records only confirm ZIP 33136.
+2. **Street address.** Removed from the site at the client's request (Dec 2026); only "Miami, FL" is shown.
 3. **Testimonial.** The pull-quote band uses Shaheed's own words. Add a real, approved client quote when available. Never invent one.
 4. **Photos.** The athlete photos are the 2015-era banner crops from the old site (about 490px tall). Supply high-resolution portraits and action shots for best results.
 5. **Team.** Staff names and titles come from the 2015 site; confirm they're current.
