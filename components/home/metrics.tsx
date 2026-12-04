@@ -3,7 +3,7 @@ import { Reveal } from "../motion";
 const items = [
   { n: "01", title: "NFLPA Certified Representation", body: "Shaheed Samuel has been an NFLPA Certified Contract Advisor since 2012." },
   { n: "02", title: "360° Career & Brand Management", body: "Contracts, marketing, training, health and wealth, run from one plan." },
-  { n: "03", title: "Miami Roots · National Reach", body: "Headquartered in Miami, with clients drafted and signed across the league." },
+  { n: "03", title: "Built on Family Values", body: "Loyalty, trust and honesty: the values your family raised you on guide everything we do." },
   { n: "04", title: "24/7 Concierge & Off-Field Strategy", body: "Relocation, travel, tax coordination and life after football." },
 ];
 
