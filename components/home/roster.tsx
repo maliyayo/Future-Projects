@@ -30,9 +30,9 @@ export function Roster() {
                 {/* photo */}
                 <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/10]">
                   <Image src={a.portrait} alt={a.portraitAlt} fill sizes="(min-width:1024px) 50vw, 100vw"
-                    className="object-cover saturate-[0.85] transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]"
+                    className="object-cover saturate-[0.55] brightness-[0.82] transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]"
                     style={{ objectPosition: a.heroFocus }} />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,22,51,0.05)_30%,rgba(10,22,51,0.92)_100%)]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(32,56,120,0.42)_0%,rgba(16,30,72,0.55)_45%,rgba(10,22,51,0.94)_100%)]" />
                   <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-white/15 px-4 py-1.5 text-[13px] font-medium text-white backdrop-blur-md">
                     {a.position.split(" · ")[0]} · {a.teamShort}
                   </span>
