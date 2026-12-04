@@ -2,8 +2,8 @@
 
 /**
  * First impression: the full IAG logo with "SPORTS AGENCY" on a clean white screen,
- * which lifts away to reveal the site. Plays once per browser session; click or key to skip.
- * An inline script in the layout adds `intro-seen` to <html> before paint on repeat views.
+ * which lifts away to reveal the site. Plays on every fresh load of the homepage; click or key to skip.
+ * `intro-seen` on <html> stops it replaying when visitors navigate around the site within that visit.
  */
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -21,14 +21,13 @@ export function IntroSplash() {
   const finish = useCallback(() => {
     if (done.current) return;
     done.current = true;
-    try { sessionStorage.setItem("iagIntro", "1"); } catch {}
     document.documentElement.classList.add("intro-seen");
     setShow(false);
     window.dispatchEvent(new Event("iag:intro-done")); // hero remounts so its entrance plays as the curtain lifts
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") { setShow(false); return; }
+    if (pathname !== "/") { document.documentElement.classList.add("intro-seen"); setShow(false); return; }
     if (document.documentElement.classList.contains("intro-seen")) { done.current = true; setShow(false); return; }
     document.body.style.overflow = "hidden";
     const t = setTimeout(finish, reduce ? 900 : 2600);
