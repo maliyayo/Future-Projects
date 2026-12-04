@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
 import { HeroSplit, HeroPortal, HeroRoster, HeroLight } from "@/components/home/hero-variants";
+import { HeroStatement, HeroManifesto, HeroCards, HeroGlass, HeroRotating, HeroEditorial } from "@/components/home/hero-about-variants";
 import { Metrics } from "@/components/home/metrics";
 import { Roster } from "@/components/home/roster";
 
@@ -13,6 +14,12 @@ const options = [
   { k: "c", label: "C · Portal", C: HeroPortal },
   { k: "d", label: "D · Roster-led", C: HeroRoster },
   { k: "e", label: "E · Light editorial", C: HeroLight },
+  { k: "f", label: "F · Statement + lede", C: HeroStatement },
+  { k: "g", label: "G · Scroll manifesto", C: HeroManifesto },
+  { k: "h", label: "H · Proof cards", C: HeroCards },
+  { k: "i", label: "I · Glass card", C: HeroGlass },
+  { k: "j", label: "J · Rotating promise", C: HeroRotating },
+  { k: "k", label: "K · Editorial split", C: HeroEditorial },
 ];
 
 export default async function HeroPreview({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
