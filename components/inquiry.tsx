@@ -7,6 +7,8 @@ import { athletes } from "@/lib/athletes";
 import { inquiryTypes, site } from "@/lib/site";
 import { ease } from "./motion";
 
+const partnerTypes = inquiryTypes.filter((t) => t !== "Representation");
+
 type Prefill = { athlete?: string; type?: string };
 const Ctx = createContext<{ openInquiry: (p?: Prefill) => void }>({ openInquiry: () => {} });
 export const useInquiry = () => useContext(Ctx);
@@ -63,7 +65,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
               <h2 className="display mb-3 text-4xl sm:text-5xl">
                 {athleteName ? <>Partner with <em className="text-gold">{athleteName}</em></> : <>Start the <em className="text-gold">conversation</em></>}
               </h2>
-              <p className="mb-10 text-slate">Appearances, endorsements, media and representation. Every inquiry is read personally by {site.founder}.</p>
+              <p className="mb-10 text-slate">Athletes looking for representation, and brands looking to partner. Every inquiry is read personally by {site.founder}.</p>
               <InquiryForm key={`${prefill.athlete}-${prefill.type}`} defaultAthlete={prefill.athlete} defaultType={prefill.type} autoFocus />
             </motion.aside>
           </motion.div>
@@ -73,10 +75,13 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
   );
 }
 
-type Errors = Partial<Record<"name" | "email" | "message", string>>;
+type Field = "name" | "email" | "sport" | "position" | "age" | "height" | "weight" | "school" | "message";
+type Errors = Partial<Record<Field, string>>;
+type Mode = "athlete" | "partner";
 
 export function InquiryForm({ defaultAthlete, defaultType, autoFocus }: { defaultAthlete?: string; defaultType?: string; autoFocus?: boolean }) {
   const id = useId();
+  const [mode, setMode] = useState<Mode>(defaultAthlete || (defaultType && defaultType !== "Representation") ? "partner" : "athlete");
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<null | { mailto: string }>(null);
 
@@ -87,24 +92,49 @@ export function InquiryForm({ defaultAthlete, defaultType, autoFocus }: { defaul
     const next: Errors = {};
     if (v("name").length < 2) next.name = "Please enter your full name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) next.email = "Please enter a valid email address.";
-    if (v("message").length < 10) next.message = "Tell us a little more (10+ characters).";
+    if (mode === "athlete") {
+      if (!v("sport")) next.sport = "Please enter your sport.";
+      if (!v("position")) next.position = "Please enter your position.";
+      const age = Number(v("age"));
+      if (!Number.isInteger(age) || age < 12 || age > 60) next.age = "Please enter your age.";
+      if (!v("height")) next.height = "Please enter your height.";
+      if (!v("weight")) next.weight = "Please enter your weight.";
+      if (!v("school")) next.school = "Please enter your school.";
+    } else if (v("message").length < 10) next.message = "Tell us a little more (10+ characters).";
     setErrors(next);
     if (Object.keys(next).length) {
-      const first = e.currentTarget.querySelector<HTMLElement>(`[name="${Object.keys(next)[0]}"]`);
-      first?.focus();
+      e.currentTarget.querySelector<HTMLElement>(`[name="${Object.keys(next)[0]}"]`)?.focus();
       return;
     }
-    const athlete = athletes.find((a) => a.slug === v("athlete"))?.name ?? "General / IAG";
-    const subject = `${v("type")} inquiry: ${athlete} (${v("org") || v("name")})`;
-    const body = [
-      `Name: ${v("name")}`,
-      `Email: ${v("email")}`,
-      `Organization / Brand: ${v("org") || "-"}`,
-      `Athlete of interest: ${athlete}`,
-      `Inquiry type: ${v("type")}`,
-      "",
-      v("message"),
-    ].join("\n");
+    let subject: string;
+    let body: string;
+    if (mode === "athlete") {
+      subject = `Athlete representation inquiry: ${v("name")}, ${v("sport")} (${v("position")}), ${v("school")}`;
+      body = [
+        `Name: ${v("name")}`,
+        `Email: ${v("email")}`,
+        `Sport: ${v("sport")}`,
+        `Position: ${v("position")}`,
+        `Age: ${v("age")}`,
+        `Height: ${v("height")}`,
+        `Weight: ${v("weight")}`,
+        `School: ${v("school")}`,
+        "",
+        v("message") || "(No additional message)",
+      ].join("\n");
+    } else {
+      const athlete = athletes.find((a) => a.slug === defaultAthlete)?.name;
+      subject = `${v("type")} inquiry${athlete ? `: ${athlete}` : ""} (${v("org") || v("name")})`;
+      body = [
+        `Name: ${v("name")}`,
+        `Email: ${v("email")}`,
+        `Organization / Brand: ${v("org") || "-"}`,
+        ...(athlete ? [`Athlete of interest: ${athlete}`] : []),
+        `Inquiry type: ${v("type")}`,
+        "",
+        v("message"),
+      ].join("\n");
+    }
     const mailto = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent({ mailto });
     window.location.href = mailto;
@@ -125,55 +155,80 @@ export function InquiryForm({ defaultAthlete, defaultType, autoFocus }: { defaul
   }
 
   const label = "mb-1 block font-mono text-[11px] uppercase tracking-[0.2em] text-slate";
-  const err = (k: keyof Errors) =>
+  const err = (k: Field) =>
     errors[k] ? <p id={`${id}-${k}-err`} className="mt-2 text-sm text-red-400">{errors[k]}</p> : null;
+  const a11y = (k: Field) => ({ "aria-invalid": !!errors[k], "aria-describedby": errors[k] ? `${id}-${k}-err` : undefined });
+  const input = (k: Field, text: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+    <div>
+      <label className={label} htmlFor={`${id}-${k}`}>{text}</label>
+      <input id={`${id}-${k}`} name={k} className="field" {...a11y(k)} {...extra} />
+      {err(k)}
+    </div>
+  );
+  const tab = (m: Mode, text: string) => (
+    <button type="button" role="radio" aria-checked={mode === m} onClick={() => { setMode(m); setErrors({}); }}
+      className={`flex-1 rounded-full px-4 py-3 font-sport text-[15px] font-medium italic transition-colors ${mode === m ? "bg-gold text-white" : "text-slate hover:text-alabaster"}`}>
+      {text}
+    </button>
+  );
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-7">
+      <div role="radiogroup" aria-label="I am" className="flex gap-1 rounded-full border hairline p-1">
+        {tab("athlete", "I'm an athlete")}
+        {tab("partner", "Brand / partner")}
+      </div>
+
       <div className="grid gap-7 sm:grid-cols-2">
-        <div>
-          <label className={label} htmlFor={`${id}-name`}>Full name *</label>
-          <input id={`${id}-name`} name="name" className="field" autoComplete="name" autoFocus={autoFocus}
-            aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id}-name-err` : undefined} />
-          {err("name")}
-        </div>
-        <div>
-          <label className={label} htmlFor={`${id}-email`}>Email *</label>
-          <input id={`${id}-email`} name="email" type="email" className="field" autoComplete="email"
-            aria-invalid={!!errors.email} aria-describedby={errors.email ? `${id}-email-err` : undefined} />
-          {err("email")}
-        </div>
+        {input("name", "Full name *", { autoComplete: "name", autoFocus })}
+        {input("email", "Email *", { type: "email", autoComplete: "email" })}
       </div>
-      <div>
-        <label className={label} htmlFor={`${id}-org`}>Organization / Brand</label>
-        <input id={`${id}-org`} name="org" className="field" autoComplete="organization" placeholder="Company, team or school" />
-      </div>
-      <div className="grid gap-7 sm:grid-cols-2">
-        <div>
-          <label className={label} htmlFor={`${id}-athlete`}>Athlete of interest</label>
-          <select id={`${id}-athlete`} name="athlete" className="field" defaultValue={defaultAthlete ?? ""}>
-            <option value="">General / IAG representation</option>
-            {athletes.map((a) => <option key={a.slug} value={a.slug}>{a.name}</option>)}
-          </select>
-        </div>
-        <div>
-          <label className={label} htmlFor={`${id}-type`}>Inquiry type</label>
-          <select id={`${id}-type`} name="type" className="field" defaultValue={defaultType ?? inquiryTypes[0]}>
-            {inquiryTypes.map((t) => <option key={t}>{t}</option>)}
-          </select>
-        </div>
-      </div>
-      <div>
-        <label className={label} htmlFor={`${id}-message`}>Message *</label>
-        <textarea id={`${id}-message`} name="message" rows={4} className="field resize-none" placeholder="Dates, goals, budget, anything that helps."
-          aria-invalid={!!errors.message} aria-describedby={errors.message ? `${id}-message-err` : undefined} />
-        {err("message")}
-      </div>
+
+      {mode === "athlete" ? (
+        <>
+          <div className="grid gap-7 sm:grid-cols-2">
+            {input("sport", "Sport *", { placeholder: "e.g. Football" })}
+            {input("position", "Position *", { placeholder: "e.g. Wide receiver" })}
+          </div>
+          <div className="grid grid-cols-3 gap-5 sm:gap-7">
+            {input("age", "Age *", { type: "number", inputMode: "numeric", min: 12, max: 60 })}
+            {input("height", "Height *", { placeholder: "6'1\"" })}
+            {input("weight", "Weight *", { placeholder: "195 lbs" })}
+          </div>
+          {input("school", "School *", { placeholder: "High school or college", autoComplete: "organization" })}
+          <div>
+            <label className={label} htmlFor={`${id}-message`}>Anything else</label>
+            <textarea id={`${id}-message`} name="message" rows={3} className="field resize-none"
+              placeholder="Highlight film link, stats, graduation year, goals." />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="grid gap-7 sm:grid-cols-2">
+            <div>
+              <label className={label} htmlFor={`${id}-org`}>Organization / Brand</label>
+              <input id={`${id}-org`} name="org" className="field" autoComplete="organization" placeholder="Company, team or school" />
+            </div>
+            <div>
+              <label className={label} htmlFor={`${id}-type`}>Inquiry type</label>
+              <select id={`${id}-type`} name="type" className="field" defaultValue={defaultType && defaultType !== "Representation" ? defaultType : partnerTypes[0]}>
+                {partnerTypes.map((t) => <option key={t}>{t}</option>)}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label className={label} htmlFor={`${id}-message`}>Message *</label>
+            <textarea id={`${id}-message`} name="message" rows={4} className="field resize-none" placeholder="Dates, goals, budget, anything that helps." {...a11y("message")} />
+            {err("message")}
+          </div>
+        </>
+      )}
+
       <div className="flex flex-wrap items-center gap-6">
         <button type="submit" className="group inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 font-medium text-white transition hover:bg-gold-soft">
-          Send Inquiry <ArrowRight size={18} className="transition-transform duration-500 group-hover:translate-x-1" />
+          {mode === "athlete" ? "Request Representation" : "Send Inquiry"} <ArrowRight size={18} className="transition-transform duration-500 group-hover:translate-x-1" />
         </button>
-        <p className="text-xs text-slate">Confidential. Opens in your email app, ready to send.</p>
+        <p className="text-xs text-slate">Confidential. Opens in your email app, ready to send to {site.founder}.</p>
       </div>
     </form>
   );

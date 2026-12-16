@@ -31,7 +31,7 @@ export function Partner() {
           </ul>
         </div>
         <Reveal className="border hairline bg-carbon p-6 sm:p-10">
-          <p className="eyebrow mb-2">Partnership & Representation Inquiry</p>
+          <p className="eyebrow mb-2">Representation & Partnership Inquiry</p>
           <p className="mb-10 text-sm text-slate">All fields marked * are required.</p>
           <InquiryForm />
         </Reveal>
