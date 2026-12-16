@@ -91,8 +91,15 @@ export function Hero() {
 
       {/* ---- copy ---- */}
       <motion.div className="wrap relative flex min-h-[100svh] flex-col justify-center pb-[78vw] pt-28 sm:pb-24 sm:pt-32" style={reduce ? undefined : { y: copyY, opacity: copyFade }}>
-        <h1 className="display text-[clamp(56px,8vw,132px)]">
-          <MaskLines delay={0.5} lines={["Built around", <em key="e" className="text-gold">the athlete.</em>]} />
+        <motion.p initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.35 }}
+          className="mb-5 font-sport text-[12px] font-medium uppercase italic tracking-[0.32em] text-gold sm:text-[14px]">
+          — Sports Agency · NFLPA Certified
+        </motion.p>
+        <h1 className="display text-[clamp(52px,7.6vw,124px)] leading-[0.95]">
+          <MaskLines delay={0.5} lines={[
+            "Built around",
+            <span key="a" className="font-sport text-[0.87em] font-extrabold uppercase italic leading-[1.02] tracking-[-0.01em] text-gold">the athlete.</span>,
+          ]} />
         </h1>
         <motion.p initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 1 }}
           className="mt-7 max-w-[46ch] text-[clamp(17px,1.35vw,20px)] leading-relaxed text-alabaster/80">
