@@ -1,7 +1,7 @@
 "use client";
 
+import { LogoLockup } from "./logo-lockup";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -44,7 +44,7 @@ export function Header() {
           <div className={`flex w-full items-center gap-6 rounded-full border py-2 pl-3 pr-2 transition-all duration-500 ${scrolled || menu || openDrop ? "glass hairline" : "border-transparent"}`}>
             <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${site.name} home`}>
               <span className="block rounded-2xl bg-white px-2.5 py-1.5 shadow-[0_6px_20px_-8px_rgba(0,0,0,0.5)]">
-                <Image src="/brand/iag-logo-original.webp" alt="" width={960} height={805} sizes="110px" className="h-14 w-auto sm:h-[76px]" priority />
+                <LogoLockup size="md" priority />
               </span>
             </Link>
 

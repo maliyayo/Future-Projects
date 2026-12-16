@@ -1,7 +1,7 @@
 "use client";
 
+import { LogoLockup } from "./logo-lockup";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { athletes } from "@/lib/athletes";
 import { legalLinks, site } from "@/lib/site";
@@ -17,7 +17,7 @@ export function Footer() {
         <div className="grid gap-16 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <span className="mb-10 inline-block rounded-3xl bg-white p-4">
-              <Image src="/brand/iag-logo-original.webp" alt="Infinity Athletic Group" width={960} height={805} sizes="260px" className="h-auto w-[240px]" />
+              <LogoLockup size="lg" alt="Infinity Athletic Group" />
             </span>
             <p className="eyebrow mb-6">Infinity Athletic Group · Miami, FL</p>
             <h2 className="display text-[clamp(44px,7vw,112px)]">
@@ -65,7 +65,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t hairline py-8 text-xs text-slate">
           <span className="flex items-center gap-3">
-            <span className="block rounded-lg bg-white px-1.5 py-1"><Image src="/brand/iag-logo-original.webp" alt="" width={960} height={805} sizes="60px" className="h-9 w-auto" /></span>
+            <span className="block rounded-lg bg-white px-2 py-1.5"><LogoLockup size="sm" lines={false} /></span>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </span>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2">
