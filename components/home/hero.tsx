@@ -7,7 +7,6 @@
  * trail, light sweep), the logo lockup + tagline, and an animated infinity scroll icon.
  */
 import Image from "next/image";
-import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
@@ -101,12 +100,12 @@ export function Hero() {
         </motion.p>
         <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 1.2 }} className="mt-10 flex flex-wrap gap-3">
           <Magnetic>
-            <Link href="/#roster" className="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-4 font-medium text-white transition-colors hover:bg-gold-soft">
-              Explore the Roster <ArrowRight size={18} className="transition-transform duration-500 group-hover:translate-x-1" />
-            </Link>
+            <button onClick={() => openInquiry({ type: "Representation" })} className="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-4 font-medium text-white transition-colors hover:bg-gold-soft">
+              Seek Representation <ArrowRight size={18} className="transition-transform duration-500 group-hover:translate-x-1" />
+            </button>
           </Magnetic>
           <Magnetic>
-            <button onClick={() => openInquiry({ type: "Representation" })} className="inline-flex items-center gap-3 rounded-full border border-white/40 px-7 py-4 text-white transition-colors hover:border-white hover:bg-white hover:text-obsidian">
+            <button onClick={() => openInquiry({ type: "Endorsement / Sponsorship" })} className="inline-flex items-center gap-3 rounded-full border border-white/40 px-7 py-4 text-white transition-colors hover:border-white hover:bg-white hover:text-obsidian">
               Partner With IAG
             </button>
           </Magnetic>
@@ -139,6 +138,10 @@ function Runner({ reduce }: { reduce: boolean }) {
           <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="0.5" stopColor="#fff" stopOpacity="0.9" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
           {!reduce && <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1.4 0" dur="3.2s" begin="2.4s" repeatCount="indefinite" />}
         </linearGradient>
+        {/* translucent body: solid at the head, fading to clear at the trailing leg */}
+        <linearGradient id="vh-fade" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.9" /><stop offset="0.55" stopColor="#fff" stopOpacity="0.45" /><stop offset="1" stopColor="#fff" stopOpacity="0.05" />
+        </linearGradient>
         <clipPath id="vh-runner-clip"><path d={RUNNER_PATH} /></clipPath>
         <filter id="vh-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18" /></filter>
       </defs>
@@ -155,9 +158,9 @@ function Runner({ reduce }: { reduce: boolean }) {
       <motion.path d={RUNNER_PATH} fill="none" stroke="#fff" strokeWidth={6} strokeLinejoin="round"
         initial={reduce ? false : { pathLength: 0, opacity: 1 }} animate={{ pathLength: 1, opacity: 0 }}
         transition={{ pathLength: { duration: 1.6, ease: "easeInOut", delay: 0.5 }, opacity: { delay: 2.3, duration: 0.4 } }} />
-      <motion.path d={RUNNER_PATH} fill="#fff" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.7 }} />
+      <motion.path d={RUNNER_PATH} fill="url(#vh-fade)" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.7 }} />
       {/* light sweep across the body */}
-      <rect width="100%" height="100%" fill="url(#vh-sheen)" clipPath="url(#vh-runner-clip)" opacity="0.35" />
+      <rect width="100%" height="100%" fill="url(#vh-sheen)" clipPath="url(#vh-runner-clip)" opacity="0.15" />
     </svg>
   );
 }
