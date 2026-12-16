@@ -26,13 +26,13 @@ export function Roster() {
           {athletes.map((a, i) => (
             <Reveal key={a.slug} delay={i * 0.12} className="h-full">
               <Link href={`/athletes/${a.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-white/10 bg-carbon shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] transition duration-500 hover:-translate-y-1.5 hover:border-white/25 hover:shadow-[0_40px_80px_-30px_rgba(0,0,0,0.75)]">
+                className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-white/[0.06] bg-obsidian transition duration-500 hover:-translate-y-1.5 hover:border-white/20">
                 {/* photo */}
                 <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/10]">
                   <Image src={a.portrait} alt={a.portraitAlt} fill sizes="(min-width:1024px) 50vw, 100vw"
-                    className="object-cover saturate-[0.55] brightness-[0.82] transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]"
+                    className="object-cover saturate-[0.5] brightness-[0.78] transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]"
                     style={{ objectPosition: a.heroFocus }} />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(32,56,120,0.42)_0%,rgba(16,30,72,0.55)_45%,rgba(10,22,51,0.94)_100%)]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,22,51,0.35)_0%,rgba(10,22,51,0.55)_45%,#0a1633_100%)]" />
                   <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-white/15 px-4 py-1.5 text-[13px] font-medium text-white backdrop-blur-md">
                     {a.position.split(" · ")[0]} · {a.teamShort}
                   </span>
@@ -46,7 +46,7 @@ export function Roster() {
                 </div>
 
                 {/* stats */}
-                <dl className="grid flex-1 grid-cols-3 divide-x divide-white/10 border-b border-white/10">
+                <dl className="grid flex-1 grid-cols-3 divide-x divide-white/[0.06] border-b border-white/[0.06]">
                   {a.highlights.map((h) => (
                     <div key={h.label} className="px-5 py-5 sm:px-8">
                       <dt className="sr-only">{h.label}</dt>

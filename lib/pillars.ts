@@ -24,9 +24,9 @@ export const pillars: Pillar[] = [
     short: "Contracts",
     headline: { lead: "You play the game.", em: "We handle the deal." },
     lede: "Aggressive contract negotiation, roster positioning and long-term career mapping, led by an NFLPA Certified Contract Advisor.",
-    image: "/img/contract-signing.webp",
-    alt: "An advisor guiding a client's signature on a contract with a gold pen",
-    focus: "62% 50%",
+    image: "/img/dunbar-signing.webp",
+    alt: "Quinton Dunbar signing a contract with Washington, with his IAG representative beside him",
+    focus: "50% 38%",
     intro: [
       "Every contract is a chapter in a longer plan. IAG negotiates for today's number and tomorrow's leverage: the guarantees, incentives and roster position that keep a career moving forward.",
       "It starts before the draft. Pre-draft publicity, combine and pro-day preparation and draft-day strategy are all built around one question: how do we put this athlete in the strongest possible position when teams decide?",
