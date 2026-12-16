@@ -16,7 +16,6 @@ import { MaskLines, Magnetic, ease } from "../motion";
 import { useInquiry } from "../inquiry";
 
 const NAVY = "10,22,51";
-const LOOP = "M50,25 C38,8 14,6 10,25 C6,44 38,42 50,25 C62,8 86,6 90,25 C94,44 62,42 50,25 Z";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -114,11 +113,6 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* ---- animated infinity icon / scroll cue ---- */}
-      <Link href="/#impact" className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex" aria-label="Scroll to learn more">
-        <InfinityIcon reduce={!!reduce} />
-        <span className="font-sport text-[10px] uppercase tracking-[0.3em] text-white/70">Scroll</span>
-      </Link>
     </section>
   );
 }
@@ -165,21 +159,6 @@ function Runner({ reduce }: { reduce: boolean }) {
       {/* light sweep across the body */}
       <rect width="100%" height="100%" fill="url(#vh-sheen)" clipPath="url(#vh-runner-clip)" opacity="0.35" />
     </svg>
-  );
-}
-
-function InfinityIcon({ reduce }: { reduce: boolean }) {
-  return (
-    <span className="relative block h-7 w-14">
-      <svg viewBox="0 0 100 50" className="absolute inset-0 h-full w-full overflow-visible" fill="none">
-        <path d={LOOP} stroke="#fff" strokeOpacity="0.35" strokeWidth="4" />
-        <motion.path d={LOOP} stroke="#fff" strokeWidth="4" strokeLinecap="round" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2, delay: 1.8, ease: "easeInOut" }} />
-      </svg>
-      {!reduce && (
-        <span className="absolute left-0 top-0 block h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold shadow-[0_0_12px_3px_rgba(232,24,40,0.8)]"
-          style={{ offsetPath: `path("${LOOP.replace(/[\d.]+/g, (n) => String(+n * 0.56))}")`, animation: "orbit 2.4s linear infinite" }} />
-      )}
-    </span>
   );
 }
 
