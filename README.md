@@ -49,4 +49,4 @@ Both forms (the homepage form and the slide-in drawer) validate input, then open
 6. **Socials.** No verified athlete or agency social handles were found; profile links point to ESPN, NFL.com and school pages.
 
 ## Media credits
-Client photos and logo from iathleticg.com (used with the owner's permission). Video from Mixkit (Mixkit License). Photos from Pexels (Pexels License), including the Brand & Content Engine campaign photo (pexels.com/photo/34609646).
+Client photos and logo from iathleticg.com (used with the owner's permission). Video from Mixkit (Mixkit License). Photos from Pexels (Pexels License), including the Brand & Content Engine campaign photo (pexels.com/photo/34609646) and the Concierge & Wealth Infrastructure advisor photo (pexels.com/photo/7821671).

@@ -103,8 +103,9 @@ export const pillars: Pillar[] = [
     short: "Concierge & Wealth",
     headline: { lead: "Complete clarity,", em: "on and off the field." },
     lede: "24/7 relocation, travel, tax and entity coordination, and post-career business transition.",
-    image: "/img/helmet-night.webp",
-    alt: "A football helmet resting on the field at night",
+    image: "/img/concierge-advisor.webp",
+    alt: "A financial advisor in a suit reviewing tax forms with a client across a desk",
+    focus: "50% 50%",
     intro: [
       "A professional career moves fast: new cities, new money, new obligations. IAG coordinates the operational and financial layer around each athlete so nothing falls through the cracks.",
       "That includes the body. IAG has relationships with some of the top medical professionals in the sports industry, keeping clients at optimal health through meticulous preparation, from performance nutrition to pre-hab and recovery.",
