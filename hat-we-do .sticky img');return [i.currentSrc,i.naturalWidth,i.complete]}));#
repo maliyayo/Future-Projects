@@ -1,1 +1,0 @@
-const btn=p.locator('#what-we-do button',{hasText:'Concierge'}).first(); await btn.scrollIntoViewIfNeeded(); await btn.click(); await p.waitForTimeout(4000); console.log(await p.evaluate(()=>{const i=document.querySelector('
