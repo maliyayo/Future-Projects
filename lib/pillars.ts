@@ -51,8 +51,9 @@ export const pillars: Pillar[] = [
     short: "Brand",
     headline: { lead: "Your name is worth", em: "more than your contract." },
     lede: "Endorsements, NIL and commercial deals, media production and personal brand leverage.",
-    image: "/img/basketball.webp",
-    alt: "A player rising for a shot in front of a packed arena",
+    image: "/img/brand-campaign.webp",
+    alt: "A football player in full gear posing for a campaign photo shoot on a navy studio backdrop",
+    focus: "50% 28%",
     intro: [
       "Infinity Athletic Group has relationships to secure, negotiate and draft endorsement and personal-service contracts with prominent companies like Under Armour, Nike, Adidas, Gatorade, Samsung, Sprint, AT&T, Verizon, Topps, Panini, Burger King, EA Sports, Visa, Pepsi, Coca-Cola, Reebok, Sony, General Motors, McDonald's, FedEx and Papa John's, among others.",
       "We treat an athlete's brand like a business: a clear identity, the right partners, content that compounds, and deals that fit the person rather than just the moment.",
