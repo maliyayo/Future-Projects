@@ -58,7 +58,7 @@ export function Pillars() {
                             <span className="link-underline">Explore {p.short}</span> <ArrowRight size={16} className="text-gold-deep transition-transform duration-500 group-hover:translate-x-1" />
                           </Link>
                           <div className="relative mt-6 aspect-[16/10] overflow-hidden lg:hidden">
-                            <Image src={p.image} alt={p.alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: p.focus }} />
+                            <Image src={p.wideImage ?? p.image} alt={p.wideAlt ?? p.alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: p.wideImage ? undefined : p.focus }} />
                           </div>
                         </div>
                       </motion.div>

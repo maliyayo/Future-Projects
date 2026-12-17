@@ -23,7 +23,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
   if (!p) notFound();
   return (
     <>
-      <PageHero eyebrow={`Four Pillars · ${p.n}. ${p.title}`} lead={p.headline.lead} em={p.headline.em} lede={p.lede} image={p.image} imageAlt={p.alt} focus={p.focus} />
+      <PageHero eyebrow={`Four Pillars · ${p.n}. ${p.title}`} lead={p.headline.lead} em={p.headline.em} lede={p.lede} image={p.wideImage ?? p.image} imageAlt={p.wideAlt ?? p.alt} focus={p.wideImage ? undefined : p.focus} />
 
       <section className="bg-obsidian py-24 sm:py-32">
         <div className="wrap grid gap-16 lg:grid-cols-2">

@@ -9,6 +9,9 @@ export type Pillar = {
   image: string;
   alt: string;
   focus?: string;
+  /** Optional landscape-friendly image for wide crops (page hero, mobile strip). Defaults to `image`. */
+  wideImage?: string;
+  wideAlt?: string;
   intro: string[];
   included: { group: string; items: string[] }[];
   outcomes: string[];
@@ -78,8 +81,11 @@ export const pillars: Pillar[] = [
     short: "Community",
     headline: { lead: "Brand equity that", em: "outlasts the game." },
     lede: "Youth camps, charitable foundations, hometown activations and high-equity appearances.",
-    image: "/img/line-under-lights.webp",
-    alt: "Football players lined up under stadium lights at dusk",
+    image: "/img/dunbar-turkey-drive.webp",
+    alt: "Flyer for Quinton Dunbar's Day of Giving Turkey Drive at Dorsey Park in Miami: 500 turkeys, hot plates and a blood drive",
+    focus: "50% 0%",
+    wideImage: "/img/line-under-lights.webp",
+    wideAlt: "Football players lined up under stadium lights at dusk",
     intro: [
       "The most durable brands in sports are built at home: in the neighborhoods, schools and programs that made the athlete. IAG builds community work that is authentic to each client and meaningful to the people it serves.",
       "Done right, community is not a photo opportunity. It is a relationship, and it becomes the foundation for everything that comes after football.",
