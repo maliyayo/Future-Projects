@@ -17,27 +17,26 @@ function Rise({ children, d = 0, y = 18 }: { children: ReactNode; d?: number; y?
   );
 }
 
-const WORD = { x: 500, y: 182, textAnchor: "middle", fontFamily: "var(--font-saira)", fontStyle: "italic", fontWeight: 900, fontSize: 232, letterSpacing: -6 } as const;
+// "ATHLETE" set in Saira Black Italic, converted to outlines so the cutout renders the same in every
+// browser (Safari ignores SVG clip paths on video). Coordinates are in a 1000 x 210 box.
+const WORD_PATH = "M19.4 182 97.6 22.4H173L183.2 182H131L130.3 158.1H84.1L73.5 182ZM100.8 121H129.2L127.8 66H125.7ZM205.5 182 230.8 63.2H191.8L200.6 22.4H333.1L324.3 63.2H285.1L259.8 182ZM305.1 182 338.9 22.4H393.2L380.7 80.4H410.2L422.7 22.4H477L442.9 182H388.6L401.1 123.8H371.7L359.1 182ZM459.8 182 493.7 22.4H548L522.7 141.2H576.1L567.3 182ZM574.7 182 608.6 22.4H725.5L717.2 61.1H654.3L649.9 82.5H701.9L693.7 120.3H641.8L636.9 143.3H699.8L691.4 182ZM734.6 182 759.9 63.2H720.9L729.7 22.4H862.2L853.4 63.2H814.2L788.9 182ZM834.2 182 868 22.4H985L976.6 61.1H913.7L909.3 82.5H961.3L953.2 120.3H901.2L896.3 143.3H959.2L950.9 182Z";
+const WORD_MASK = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 210' preserveAspectRatio='none'><path d='${WORD_PATH}'/></svg>`)}")`;
 
 function AthleteWord() {
   const reduce = useReducedMotion();
+  const mask = { WebkitMaskImage: WORD_MASK, maskImage: WORD_MASK, WebkitMaskSize: "100% 100%", maskSize: "100% 100%", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" } as const;
   return (
-    <motion.div className="relative select-none" aria-hidden
+    <motion.div className="relative aspect-[1000/210] w-full select-none" aria-hidden
       initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.4, ease, delay: 0.2 }}>
-      <svg viewBox="0 0 1000 210" className="block h-auto w-full">
-        <defs>
-          <clipPath id="hero-word-clip"><text {...WORD}>ATHLETE</text></clipPath>
-        </defs>
-        <foreignObject x="0" y="0" width="1000" height="210" clipPath="url(#hero-word-clip)">
-          <div style={{ position: "relative", width: "100%", height: "100%" }}>
-            <video className="h-full w-full object-cover" autoPlay={!reduce} muted loop playsInline preload="auto" poster="/img/hero-wide-poster.webp"
-              style={{ filter: "grayscale(1) contrast(1.2) brightness(2.1)" }}>
-              <source src="/video/hero-wide.mp4" type="video/mp4" />
-            </video>
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(255,255,255,0.05),rgba(232,24,40,0.55))", mixBlendMode: "multiply" }} />
-          </div>
-        </foreignObject>
-        <text {...WORD} fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="1.2">ATHLETE</text>
+      <div className="absolute inset-0 overflow-hidden" style={mask}>
+        <video className="h-full w-full object-cover" autoPlay={!reduce} muted loop playsInline preload="auto" poster="/img/hero-wide-poster.webp"
+          style={{ filter: "grayscale(1) contrast(1.2) brightness(2.1)" }}>
+          <source src="/video/hero-wide.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 mix-blend-multiply" style={{ background: "linear-gradient(180deg,rgba(255,255,255,0.05),rgba(232,24,40,0.55))" }} />
+      </div>
+      <svg viewBox="0 0 1000 210" className="absolute inset-0 h-full w-full overflow-visible">
+        <path d={WORD_PATH} fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="1.2" />
       </svg>
     </motion.div>
   );
