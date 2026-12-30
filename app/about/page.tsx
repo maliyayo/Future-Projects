@@ -122,7 +122,7 @@ export default function AboutPage() {
         <div className="wrap flex flex-wrap items-center justify-between gap-8">
           <h2 className="display text-[clamp(36px,4.6vw,72px)]">Meet the <em className="text-gold">roster.</em></h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/#roster" className="group inline-flex items-center gap-3 rounded-full border border-gold px-7 py-4 text-gold transition-colors hover:bg-gold hover:text-white">
+            <Link href="/athletes" className="group inline-flex items-center gap-3 rounded-full border border-gold px-7 py-4 text-gold transition-colors hover:bg-gold hover:text-white">
               Explore the Roster <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <AboutCTA />

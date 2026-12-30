@@ -23,7 +23,7 @@ export function AthleteHero({ a }: { a: Athlete }) {
       </motion.span>
 
       <div className="wrap">
-        <Link href="/#roster" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-slate transition-colors hover:text-gold">
+        <Link href="/athletes" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-slate transition-colors hover:text-gold">
           <ArrowLeft size={14} /> The Roster
         </Link>
 

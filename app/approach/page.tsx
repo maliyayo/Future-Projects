@@ -122,7 +122,7 @@ export default function ApproachPage() {
           <h2 className="display max-w-3xl text-[clamp(30px,3.6vw,54px)] leading-[1.02]">Ready to build your blueprint?</h2>
           <div className="flex flex-wrap gap-3">
             <InquireButton type="Representation" label="Talk to Shaheed" />
-            <Link href="/#roster" className="group inline-flex items-center gap-3 rounded-full border border-white/60 px-8 py-5 transition-colors hover:bg-white hover:text-obsidian">
+            <Link href="/athletes" className="group inline-flex items-center gap-3 rounded-full border border-white/60 px-8 py-5 transition-colors hover:bg-white hover:text-obsidian">
               Explore the Roster <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

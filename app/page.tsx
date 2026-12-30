@@ -1,6 +1,5 @@
 import { HeroWithIntro } from "@/components/home/intro";
 import { Metrics } from "@/components/home/metrics";
-import { Roster } from "@/components/home/roster";
 import { Pillars } from "@/components/home/pillars";
 import { Marketing } from "@/components/home/marketing";
 import { PullQuote } from "@/components/home/pull-quote";
@@ -11,7 +10,6 @@ export default function Home() {
     <>
       <HeroWithIntro />
       <Metrics />
-      <Roster />
       <Pillars />
       <Marketing />
       <PullQuote />

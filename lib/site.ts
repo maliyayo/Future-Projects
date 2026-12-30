@@ -47,6 +47,7 @@ export const nav: NavItem[] = [
     children: [
       { label: "Founder Story", href: "/about/founder" },
       { label: "Meet the Team", href: "/team" },
+      { label: "The Roster", href: "/athletes" },
       { label: "About IAG", href: "/about" },
     ],
   },
