@@ -12,6 +12,8 @@ export type Pillar = {
   /** Optional landscape-friendly image for wide crops (page hero, mobile strip). Defaults to `image`. */
   wideImage?: string;
   wideAlt?: string;
+  /** Optional featured photos shown on the pillar page after the approach. */
+  gallery?: { src: string; alt: string; title: string; caption: string; focus?: string }[];
   intro: string[];
   included: { group: string; items: string[] }[];
   outcomes: string[];
@@ -86,6 +88,15 @@ export const pillars: Pillar[] = [
     focus: "50% 0%",
     wideImage: "/img/line-under-lights.webp",
     wideAlt: "Football players lined up under stadium lights at dusk",
+    gallery: [
+      {
+        src: "/img/community-gift-giveaway.webp",
+        alt: "An NFL player in a 2015 Gift Giveaway T-shirt with his arms around local kids and a parent at a store checkout during a holiday gift giveaway",
+        title: "2015 holiday gift giveaway",
+        caption: "Kids and families picking out holiday gifts, with an NFL player along for the trip.",
+        focus: "50% 40%",
+      },
+    ],
     intro: [
       "The most durable brands in sports are built at home: in the neighborhoods, schools and programs that made the athlete. IAG builds community work that is authentic to each client and meaningful to the people it serves.",
       "Done right, community is not a photo opportunity. It is a relationship, and it becomes the foundation for everything that comes after football.",

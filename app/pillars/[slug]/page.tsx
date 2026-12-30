@@ -40,6 +40,27 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
 
+      {p.gallery?.length ? (
+        <section className="bg-obsidian pb-24 sm:pb-32">
+          <div className="wrap grid gap-16">
+            {p.gallery.map((g) => (
+              <Reveal key={g.src}>
+                <figure className="grid items-end gap-8 lg:grid-cols-[1.5fr_0.5fr] lg:gap-12">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[24px]">
+                    <Image src={g.src} alt={g.alt} fill sizes="(min-width:1024px) 70vw, 100vw" className="object-cover" style={{ objectPosition: g.focus }} />
+                  </div>
+                  <figcaption>
+                    <p className="mb-4 font-sport text-[13px] font-medium uppercase italic tracking-[0.28em] text-gold">In the community</p>
+                    <p className="display text-[clamp(30px,2.8vw,44px)] leading-tight">{g.title}</p>
+                    <p className="mt-4 leading-relaxed text-slate">{g.caption}</p>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section className="border-y hairline bg-carbon py-24 sm:py-32">
         <div className="wrap">
           <p className="eyebrow mb-6">What&apos;s included</p>
