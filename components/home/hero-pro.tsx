@@ -122,39 +122,121 @@ export function HeroDiagonal() {
   );
 }
 
-/* ---------- 3 · Type mask ---------- */
-export function HeroTypeMask() {
+/* ---------- 3 · Type mask (with layout variants for the copy/CTA area) ---------- */
+type MaskLayout = "a" | "b" | "c" | "d" | "e";
+
+function AthleteWord() {
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-obsidian pb-14 pt-32">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_20%,rgba(32,56,120,0.55),transparent_60%)]" />
+    <motion.div className="relative select-none" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.4, ease, delay: 0.2 }} aria-hidden>
+      <svg viewBox="0 0 1000 210" className="block h-auto w-full">
+        <defs>
+          <clipPath id="tm-clip"><text x="500" y="182" textAnchor="middle" fontFamily="var(--font-saira)" fontStyle="italic" fontWeight="900" fontSize="232" letterSpacing="-6">ATHLETE</text></clipPath>
+        </defs>
+        <foreignObject x="0" y="0" width="1000" height="210" clipPath="url(#tm-clip)">
+          <div style={{ position: "relative", width: "100%", height: "100%" }}>
+            <video className="h-full w-full object-cover" autoPlay muted loop playsInline poster="/img/hero-wide-poster.webp" style={{ filter: "grayscale(1) contrast(1.2) brightness(2.1)" }}>
+              <source src="/video/hero-wide.mp4" type="video/mp4" />
+            </video>
+            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(255,255,255,0.05),rgba(232,24,40,0.55))", mixBlendMode: "multiply" }} />
+          </div>
+        </foreignObject>
+        <text x="500" y="182" textAnchor="middle" fontFamily="var(--font-saira)" fontStyle="italic" fontWeight="900" fontSize="232" letterSpacing="-6" fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="1.2">ATHLETE</text>
+      </svg>
+    </motion.div>
+  );
+}
+
+function MaskHeadline({ center = false, big = false }: { center?: boolean; big?: boolean }) {
+  return (
+    <div className={center ? "text-center" : ""}>
+      <Rise d={0.2}><Kicker /></Rise>
+      <Rise d={0.35}>
+        <h1 className={`display mt-5 leading-[0.95] ${big ? "text-[clamp(48px,5.6vw,92px)]" : "text-[clamp(40px,4.6vw,76px)]"}`}>
+          Built around{center ? " " : <br />}<span className="italic text-gold">the athlete.</span>
+        </h1>
+      </Rise>
+    </div>
+  );
+}
+
+function TextLinks({ className = "" }: { className?: string }) {
+  const { openInquiry } = useInquiry();
+  const cls = "group inline-flex items-center gap-2 border-b pb-1.5 font-sport text-[15px] font-semibold uppercase italic tracking-[0.14em] transition-colors";
+  return (
+    <div className={`flex flex-wrap gap-x-10 gap-y-4 ${className}`}>
+      <button onClick={() => openInquiry({ type: "Representation" })} className={`${cls} border-gold text-gold hover:text-gold-soft`}>
+        Seek Representation <ArrowRight size={17} className="transition-transform duration-500 group-hover:translate-x-1" />
+      </button>
+      <button onClick={() => openInquiry({ type: "Endorsement / Sponsorship" })} className={`${cls} border-white/40 text-white hover:border-white`}>
+        Partner With IAG <ArrowRight size={17} className="transition-transform duration-500 group-hover:translate-x-1" />
+      </button>
+    </div>
+  );
+}
+
+export function HeroTypeMask({ layout = "b" }: { layout?: MaskLayout }) {
+  const shell = "relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-obsidian pt-32";
+  const glow = <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_20%,rgba(32,56,120,0.55),transparent_60%)]" />;
+
+  // A · Clean: headline + word only; the header's Inquire button carries the CTA.
+  if (layout === "a") return (
+    <section className={`${shell} justify-end pb-16`}>{glow}
+      <div className="wrap"><MaskHeadline big /><div className="mt-10"><AthleteWord /></div></div>
+    </section>
+  );
+
+  // B · Rail: a thin rule under the word, tagline left and buttons right on one line.
+  if (layout === "b") return (
+    <section className={`${shell} justify-end pb-12`}>{glow}
+      <div className="wrap">
+        <MaskHeadline big />
+        <div className="mt-8"><AthleteWord /></div>
+        <Rise d={0.8} className="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-7">
+          <p className="max-w-[52ch] text-[clamp(15px,1.15vw,18px)] text-alabaster/75">{TAG}</p>
+          <Ctas />
+        </Rise>
+      </div>
+    </section>
+  );
+
+  // C · Stacked left: tagline and side-by-side buttons directly under the headline, word below.
+  if (layout === "c") return (
+    <section className={`${shell} justify-end pb-14`}>{glow}
+      <div className="wrap">
+        <MaskHeadline />
+        <Rise d={0.6} className="mt-6 flex flex-wrap items-center gap-x-10 gap-y-6">
+          <p className="max-w-[44ch] text-[clamp(15px,1.15vw,18px)] text-alabaster/75">{TAG}</p>
+          <Ctas />
+        </Rise>
+        <div className="mt-10"><AthleteWord /></div>
+      </div>
+    </section>
+  );
+
+  // D · Text links: no pill buttons, underlined links in the logo's italic caps.
+  if (layout === "d") return (
+    <section className={`${shell} justify-end pb-14`}>{glow}
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-8">
-          <div>
-            <Rise d={0.2}><Kicker /></Rise>
-            <Rise d={0.35}><h1 className="display mt-5 text-[clamp(40px,4.6vw,76px)] leading-[0.95]">Built around<br /><span className="italic text-gold">the athlete.</span></h1></Rise>
-          </div>
-          <Rise d={0.6} className="max-w-[40ch]">
-            <p className="text-[clamp(16px,1.2vw,18px)] leading-relaxed text-alabaster/80">{TAG}</p>
-            <Ctas className="mt-7" />
-          </Rise>
+          <MaskHeadline big />
+          <Rise d={0.6}><TextLinks /></Rise>
         </div>
-        {/* giant word with the hero film playing inside the letters */}
-        <motion.div className="relative mt-10 select-none" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.4, ease, delay: 0.2 }} aria-hidden>
-          <svg viewBox="0 0 1000 210" className="block h-auto w-full">
-            <defs>
-              <clipPath id="tm-clip"><text x="500" y="182" textAnchor="middle" fontFamily="var(--font-saira)" fontStyle="italic" fontWeight="900" fontSize="232" letterSpacing="-6">ATHLETE</text></clipPath>
-            </defs>
-            <foreignObject x="0" y="0" width="1000" height="210" clipPath="url(#tm-clip)">
-              <div style={{ position: "relative", width: "100%", height: "100%" }}>
-                <video className="h-full w-full object-cover" autoPlay muted loop playsInline poster="/img/hero-wide-poster.webp" style={{ filter: "grayscale(1) contrast(1.2) brightness(2.1)" }}>
-                  <source src="/video/hero-wide.mp4" type="video/mp4" />
-                </video>
-                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(255,255,255,0.05),rgba(232,24,40,0.55))", mixBlendMode: "multiply" }} />
-              </div>
-            </foreignObject>
-            <text x="500" y="182" textAnchor="middle" fontFamily="var(--font-saira)" fontStyle="italic" fontWeight="900" fontSize="232" letterSpacing="-6" fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="1.2">ATHLETE</text>
-          </svg>
-        </motion.div>
+        <div className="mt-10"><AthleteWord /></div>
+        <Rise d={0.9}><p className="mt-6 text-center text-[clamp(15px,1.1vw,17px)] text-alabaster/65">{TAG}</p></Rise>
+      </div>
+    </section>
+  );
+
+  // E · Centered: everything on the center line, buttons beneath the word.
+  return (
+    <section className={`${shell} justify-center pb-14`}>{glow}
+      <div className="wrap flex flex-col items-center">
+        <MaskHeadline center big />
+        <div className="mt-8 w-full"><AthleteWord /></div>
+        <Rise d={0.8} className="mt-8 flex flex-col items-center gap-7 text-center">
+          <p className="max-w-[52ch] text-[clamp(15px,1.15vw,18px)] text-alabaster/75">{TAG}</p>
+          <Ctas className="justify-center" />
+        </Rise>
       </div>
     </section>
   );
