@@ -11,8 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const ease = [0.76, 0, 0.24, 1] as const;
-// The homepage, plus the hero-concept preview page so clients see each concept exactly as it would load.
-const playsIntro = (p: string) => p === "/" || p.startsWith("/preview/heroes");
+const playsIntro = (p: string) => p === "/";
 
 export function IntroSplash() {
   const pathname = usePathname();
