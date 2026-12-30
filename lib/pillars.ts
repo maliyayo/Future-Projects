@@ -12,6 +12,8 @@ export type Pillar = {
   /** Optional landscape-friendly image for wide crops (page hero, mobile strip). Defaults to `image`. */
   wideImage?: string;
   wideAlt?: string;
+  /** Optional override for the homepage "What we do" panel. Defaults to `image`. */
+  homeImage?: { src: string; alt: string; focus?: string };
   /** Optional featured photos shown on the pillar page after the approach. */
   gallery?: { src: string; alt: string; title: string; caption: string; focus?: string }[];
   intro: string[];
@@ -86,6 +88,11 @@ export const pillars: Pillar[] = [
     image: "/img/dunbar-turkey-drive.webp",
     alt: "Flyer for Quinton Dunbar's Day of Giving Turkey Drive at Dorsey Park in Miami: 500 turkeys, hot plates and a blood drive",
     focus: "50% 0%",
+    homeImage: {
+      src: "/img/community-gift-giveaway.webp",
+      alt: "An NFL player in a 2015 Gift Giveaway T-shirt with his arms around local kids at a store checkout during a holiday gift giveaway",
+      focus: "68% 50%",
+    },
     wideImage: "/img/line-under-lights.webp",
     wideAlt: "Football players lined up under stadium lights at dusk",
     gallery: [

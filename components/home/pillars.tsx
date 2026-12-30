@@ -58,7 +58,7 @@ export function Pillars() {
                             <span className="link-underline">Explore {p.short}</span> <ArrowRight size={16} className="text-gold-deep transition-transform duration-500 group-hover:translate-x-1" />
                           </Link>
                           <div className="relative mt-6 aspect-[16/10] overflow-hidden lg:hidden">
-                            <Image src={p.wideImage ?? p.image} alt={p.wideAlt ?? p.alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: p.wideImage ? undefined : p.focus }} />
+                            <Image src={p.homeImage?.src ?? p.wideImage ?? p.image} alt={p.homeImage?.alt ?? p.wideAlt ?? p.alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: p.homeImage?.focus ?? (p.wideImage ? undefined : p.focus) }} />
                           </div>
                         </div>
                       </motion.div>
@@ -75,7 +75,7 @@ export function Pillars() {
                 <motion.div key={open} className="absolute inset-0"
                   initial={{ clipPath: "inset(100% 0 0 0)", scale: 1.15 }} animate={{ clipPath: "inset(0% 0 0 0)", scale: 1 }} exit={{ opacity: 0.4 }}
                   transition={{ duration: 1, ease }}>
-                  <Image src={pillars[open].image} alt={pillars[open].alt} fill sizes="40vw" className="object-cover" style={{ objectPosition: pillars[open].focus }} />
+                  <Image src={pillars[open].homeImage?.src ?? pillars[open].image} alt={pillars[open].homeImage?.alt ?? pillars[open].alt} fill sizes="40vw" className="object-cover" style={{ objectPosition: pillars[open].homeImage?.focus ?? pillars[open].focus }} />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(10,22,51,0.8))]" />
                 </motion.div>
               </AnimatePresence>
