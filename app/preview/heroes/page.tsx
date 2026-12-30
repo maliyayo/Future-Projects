@@ -1,28 +1,32 @@
-// Client-review page for the ten new hero concepts. Not linked anywhere and not indexed; remove after a hero is chosen.
+// Client-review page: each hero concept on top of the full homepage. Not linked anywhere and not indexed; remove after a hero is chosen.
 import type { Metadata } from "next";
-import { HeroCinematic, HeroDiagonal, HeroTypeMask, HeroFounder, HeroBento, HeroSpotlight, HeroPanels, HeroBroadcast, HeroSwiss, HeroBlueprint } from "@/components/home/hero-pro";
-import { Hero } from "@/components/home/hero";
+import { HeroPreview } from "@/components/home/hero-preview";
+import { Metrics } from "@/components/home/metrics";
+import { Roster } from "@/components/home/roster";
+import { Pillars } from "@/components/home/pillars";
+import { Marketing } from "@/components/home/marketing";
+import { PullQuote } from "@/components/home/pull-quote";
+import { Partner } from "@/components/home/partner";
 
 export const metadata: Metadata = { title: "Hero concepts (preview)", robots: { index: false, follow: false } };
 
 const options = [
-  { k: "0", label: "Current", C: Hero },
-  { k: "1", label: "1 · Cinematic", C: HeroCinematic },
-  { k: "2", label: "2 · Diagonal", C: HeroDiagonal },
-  { k: "3", label: "3 · Type mask", C: HeroTypeMask },
-  { k: "4", label: "4 · Founder", C: HeroFounder },
-  { k: "5", label: "5 · Bento", C: HeroBento },
-  { k: "6", label: "6 · Spotlight", C: HeroSpotlight },
-  { k: "7", label: "7 · Pillars", C: HeroPanels },
-  { k: "8", label: "8 · Broadcast", C: HeroBroadcast },
-  { k: "9", label: "9 · Swiss", C: HeroSwiss },
-  { k: "10", label: "10 · Blueprint", C: HeroBlueprint },
+  { k: "0", label: "Current" },
+  { k: "1", label: "1 · Cinematic" },
+  { k: "2", label: "2 · Diagonal" },
+  { k: "3", label: "3 · Type mask" },
+  { k: "4", label: "4 · Founder" },
+  { k: "5", label: "5 · Bento" },
+  { k: "6", label: "6 · Spotlight" },
+  { k: "7", label: "7 · Pillars" },
+  { k: "8", label: "8 · Broadcast" },
+  { k: "9", label: "9 · Swiss" },
+  { k: "10", label: "10 · Blueprint" },
 ];
 
 export default async function HeroConcepts({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
   const v = (await searchParams).v ?? "1";
   const current = options.find((o) => o.k === v) ?? options[1];
-  const H = current.C;
   return (
     <>
       <nav aria-label="Hero concepts" className="fixed inset-x-0 bottom-4 z-[85] flex justify-center px-3">
@@ -35,7 +39,13 @@ export default async function HeroConcepts({ searchParams }: { searchParams: Pro
           ))}
         </div>
       </nav>
-      <H />
+      <HeroPreview v={current.k} />
+      <Metrics />
+      <Roster />
+      <Pillars />
+      <Marketing />
+      <PullQuote />
+      <Partner />
     </>
   );
 }

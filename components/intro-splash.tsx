@@ -11,6 +11,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const ease = [0.76, 0, 0.24, 1] as const;
+// The homepage, plus the hero-concept preview page so clients see each concept exactly as it would load.
+const playsIntro = (p: string) => p === "/" || p.startsWith("/preview/heroes");
 
 export function IntroSplash() {
   const pathname = usePathname();
@@ -27,7 +29,7 @@ export function IntroSplash() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") { document.documentElement.classList.add("intro-seen"); setShow(false); return; }
+    if (!playsIntro(pathname)) { document.documentElement.classList.add("intro-seen"); setShow(false); return; }
     if (document.documentElement.classList.contains("intro-seen")) { done.current = true; setShow(false); return; }
     document.body.style.overflow = "hidden";
     const t = setTimeout(finish, reduce ? 900 : 2600);
@@ -38,7 +40,7 @@ export function IntroSplash() {
 
   useEffect(() => { if (!show) document.body.style.overflow = ""; }, [show]);
 
-  if (pathname !== "/") return null;
+  if (!playsIntro(pathname)) return null;
   return (
     <>
       <AnimatePresence>
